@@ -1,0 +1,109 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "win11-msvc-x64",
+      "displayName": "Windows 11 Host -> Windows 11 x86_64 (MSVC)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win11-msvc-x64",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "cl",
+        "CUI_TARGET_PLATFORM": "WIN11"
+      }
+    },
+    {
+      "name": "win11-msvc-x86",
+      "displayName": "Windows 11 Host -> Windows 11 x86 (MSVC)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win11-msvc-x86",
+      "architecture": {
+        "value": "x86",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "cl",
+        "CUI_TARGET_PLATFORM": "WIN11"
+      }
+    },
+    {
+      "name": "ubuntu-win11-llvm-mingw-x64",
+      "displayName": "Ubuntu 24.04 Host -> Windows 11 x86_64 (LLVM-MinGW)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ubuntu-win11-llvm-mingw-x64",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/ubuntu-win11-llvm-mingw.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CUI_TARGET_ARCH": "x86_64",
+        "CUI_TARGET_PLATFORM": "WIN11"
+      }
+    },
+    {
+      "name": "ubuntu-win11-llvm-mingw-x86",
+      "displayName": "Ubuntu 24.04 Host -> Windows 11 x86 (LLVM-MinGW)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ubuntu-win11-llvm-mingw-x86",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/ubuntu-win11-llvm-mingw.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CUI_TARGET_ARCH": "i686",
+        "CUI_TARGET_PLATFORM": "WIN11"
+      }
+    },
+    {
+      "name": "win11-nt31-clang-x86",
+      "displayName": "Windows 11 Host -> Windows NT 3.1 x86 (Clang + MinGW-w64)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win11-nt31-clang-x86",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/nt31-clang-mingw.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CUI_TARGET_PLATFORM": "NT31",
+        "CUI_BUILD_NT31_AGENT": "ON"
+      }
+    },
+    {
+      "name": "ubuntu-nt31-clang-x86",
+      "displayName": "Ubuntu 24.04 Host -> Windows NT 3.1 x86 (Clang + MinGW-w64)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ubuntu-nt31-clang-x86",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/nt31-clang-mingw.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CUI_TARGET_PLATFORM": "NT31",
+        "CUI_BUILD_NT31_AGENT": "ON"
+      }
+    },
+    {
+      "name": "linux-mock-tests",
+      "displayName": "Ubuntu 24.04 Host -> Core API & Contract Tests (Mock Backend)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-mock-tests",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang",
+        "CUI_TARGET_PLATFORM": "MOCK",
+        "CUI_BUILD_EXAMPLES": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win11-msvc-x64", "configurePreset": "win11-msvc-x64" },
+    { "name": "win11-msvc-x86", "configurePreset": "win11-msvc-x86" },
+    { "name": "ubuntu-win11-llvm-mingw-x64", "configurePreset": "ubuntu-win11-llvm-mingw-x64" },
+    { "name": "ubuntu-win11-llvm-mingw-x86", "configurePreset": "ubuntu-win11-llvm-mingw-x86" },
+    { "name": "win11-nt31-clang-x86", "configurePreset": "win11-nt31-clang-x86" },
+    { "name": "ubuntu-nt31-clang-x86", "configurePreset": "ubuntu-nt31-clang-x86" },
+    { "name": "linux-mock-tests", "configurePreset": "linux-mock-tests" }
+  ]
+}

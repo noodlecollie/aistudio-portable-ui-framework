@@ -1,0 +1,6 @@
+{
+  "name": "Cui — Portable C99 Windows UI Framework",
+  "description": "Lightweight C99 static UI framework targeting Windows NT 3.1 through Windows 11 with CMake 4.0 toolchains, PE 3.10 auditing, and QEMU automated parity testing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

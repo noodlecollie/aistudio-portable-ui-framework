@@ -1,0 +1,38 @@
+# Generated using Google AI Studio (2026-12-13).
+
+# Build directories
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled binaries & archives
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.pdb
+*.ilk
+*.map
+
+# Local VM images & overlays (never commit proprietary OS images)
+*.qcow2
+*.qcow2.gz
+*.img
+*.iso
+*.ppm
+
+# Editor / OS artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

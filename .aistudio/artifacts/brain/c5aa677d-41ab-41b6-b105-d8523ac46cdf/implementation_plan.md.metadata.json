@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for Cui (Iteration 1), a lightweight C99 static UI framework targeting Windows NT 3.1 through Windows 11 (and architected for future Windows 9x/ME and cross-platform support), built with CMake 4.0 across MSVC, LLVM-MinGW, and Clang+MinGW-w64 toolchains with QEMU-based automated NT 3.1 parity testing.",
+  "updatedAt":  "2026-12-12T21:20:45.434599698Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

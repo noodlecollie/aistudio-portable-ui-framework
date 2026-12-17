@@ -1,0 +1,200 @@
+# Generated using Google AI Studio (2026-12-12).
+
+name: Cui CI (Win11 & NT 3.1 Matrix)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  CMAKE_VERSION_MIN: "4.0.0"
+  LLVM_MINGW_TAG: "20250402"
+  MSVC_TOOLSET_VERSION: "14.43"
+
+jobs:
+  # =========================================================================
+  # 0. C Coding Style Verification (GNU-based .clang-format)
+  # =========================================================================
+  c-code-style:
+    name: C Coding Style (clang-format)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+          clang-format --version
+
+      - name: Verify All C Headers and Source Files Conform to .clang-format
+        run: |
+          find include source runtime tests examples tools -type f \( -name '*.c' -o -name '*.h' \) -print0 \
+            | xargs -0 clang-format --dry-run --Werror --style=file
+
+  # =========================================================================
+  # 1. Windows 11 Host -> Windows 11 Target (Pinned MSVC x64 & x86)
+  #    Also enforces no VLAs and no <complex.h> via MSVC /std:c11.
+  # =========================================================================
+  win11-host-win11-target:
+    name: Win11 -> Win11 (MSVC ${{ matrix.arch }})
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [ x64, x86 ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CMake 4.0+ and Ninja
+        shell: pwsh
+        run: |
+          choco install cmake --version=4.0.0 -y --no-progress
+          choco install ninja -y --no-progress
+          "$env:ProgramFiles\CMake\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Setup Pinned MSVC Developer Environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.arch }}
+          toolset: ${{ env.MSVC_TOOLSET_VERSION }}
+
+      - name: Configure & Build
+        run: |
+          cmake --preset win11-msvc-${{ matrix.arch }}
+          cmake --build --preset win11-msvc-${{ matrix.arch }}
+
+      - name: Run Native Windows 11 Core & UI Parity Tests
+        run: ctest --test-dir build/win11-msvc-${{ matrix.arch }} --output-on-failure
+
+  # =========================================================================
+  # 2. Ubuntu 24.04 Host -> Windows 11 Target (LLVM-MinGW x64 & x86)
+  # =========================================================================
+  ubuntu-host-win11-target:
+    name: Ubuntu 24.04 -> Win11 (LLVM-MinGW ${{ matrix.arch }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [ x64, x86 ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CMake 4.0+ via Kitware APT Repo & Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ca-certificates gpg wget ninja-build python3
+          wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
+            | gpg --dearmor - | sudo tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null
+          echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ noble main' \
+            | sudo tee /etc/apt/sources.list.d/kitware.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y cmake
+          cmake --version
+
+      - name: Install LLVM-MinGW (UCRT)
+        run: |
+          wget -q "https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_TAG}/llvm-mingw-${LLVM_MINGW_TAG}-ucrt-ubuntu-20.04-x86_64.tar.xz" -O /tmp/llvm-mingw.tar.xz
+          sudo mkdir -p /opt/llvm-mingw
+          sudo tar -xf /tmp/llvm-mingw.tar.xz -C /opt/llvm-mingw --strip-components=1
+          echo "/opt/llvm-mingw/bin" >> "$GITHUB_PATH"
+
+      - name: Verify No <complex.h> Usage
+        run: |
+          if grep -rnE '#\s*include\s*<complex\.h>|_Complex' include/ source/ runtime/ tests/ examples/; then
+            echo "C99 <complex.h> / _Complex is forbidden by Cui C99 policy."
+            exit 1
+          fi
+
+      - name: Configure & Build
+        run: |
+          cmake --preset ubuntu-win11-llvm-mingw-${{ matrix.arch }}
+          cmake --build --preset ubuntu-win11-llvm-mingw-${{ matrix.arch }}
+
+  # =========================================================================
+  # 3. Ubuntu 24.04 Host -> Windows NT 3.1 Target (Clang + MinGW-w64)
+  #    Runs PE 3.10 import audit + optional QEMU NT 3.1 parity tests.
+  # =========================================================================
+  ubuntu-host-nt31-target:
+    name: Ubuntu 24.04 -> Win NT 3.1 x86 (Clang + MinGW-w64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CMake 4.0+ (Kitware APT), Clang, LLD, MinGW-w64 & QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ca-certificates gpg wget ninja-build python3 \
+            clang lld mingw-w64-i686-dev qemu-system-x86 qemu-utils
+          wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
+            | gpg --dearmor - | sudo tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null
+          echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ noble main' \
+            | sudo tee /etc/apt/sources.list.d/kitware.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y cmake
+
+      - name: Run Host-Side Mock Core/API/Leak Tests
+        run: |
+          cmake --preset linux-mock-tests
+          cmake --build --preset linux-mock-tests
+          ctest --test-dir build/linux-mock-tests --output-on-failure
+
+      - name: Download Golden NT 3.1 VM Image (if configured in private repo secrets)
+        id: vm_image
+        env:
+          GH_TOKEN: ${{ secrets.NT31_VM_TOKEN }}
+          VM_REPO: ${{ secrets.NT31_VM_REPO }}
+          VM_TAG: ${{ vars.NT31_VM_TAG || 'latest' }}
+          VM_ASSET: ${{ vars.NT31_VM_ASSET || 'nt31-golden.qcow2.gz' }}
+        run: |
+          if [ -n "$GH_TOKEN" ] && [ -n "$VM_REPO" ]; then
+            mkdir -p /tmp/nt31-vm
+            gh release download "$VM_TAG" --repo "$VM_REPO" --pattern "$VM_ASSET" --dir /tmp/nt31-vm
+            if [[ "$VM_ASSET" == *.gz ]]; then
+              gunzip "/tmp/nt31-vm/$VM_ASSET"
+              echo "image=/tmp/nt31-vm/${VM_ASSET%.gz}" >> "$GITHUB_OUTPUT"
+            else
+              echo "image=/tmp/nt31-vm/$VM_ASSET" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "NT31_VM_REPO/NT31_VM_TOKEN not configured; skipping live QEMU execution."
+          fi
+
+      - name: Configure & Build NT 3.1 Artifacts (with PE 3.10 Audit)
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "${{ steps.vm_image.outputs.image }}" ]; then
+            EXTRA_ARGS="-DCUI_NT31_VM_IMAGE=${{ steps.vm_image.outputs.image }}"
+          fi
+          cmake --preset ubuntu-nt31-clang-x86 $EXTRA_ARGS
+          cmake --build --preset ubuntu-nt31-clang-x86
+
+      - name: Run Automated NT 3.1 CTests (PE Auditor + QEMU Parity Suite)
+        run: ctest --test-dir build/ubuntu-nt31-clang-x86 --output-on-failure
+
+  # =========================================================================
+  # 4. Windows 11 Host -> Windows NT 3.1 Target (Clang + MinGW-w64)
+  # =========================================================================
+  win11-host-nt31-target:
+    name: Win11 -> Win NT 3.1 x86 (Clang + MinGW-w64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CMake 4.0+, Ninja & LLVM-MinGW (i686 sysroot + Clang/LLD)
+        shell: pwsh
+        run: |
+          choco install cmake --version=4.0.0 -y --no-progress
+          choco install ninja -y --no-progress
+          "$env:ProgramFiles\CMake\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          Invoke-WebRequest -Uri "https://github.com/mstorsjo/llvm-mingw/releases/download/$env:LLVM_MINGW_TAG/llvm-mingw-$env:LLVM_MINGW_TAG-msvcrt-x86_64.zip" -OutFile "$env:TEMP\llvm-mingw.zip"
+          Expand-Archive -Path "$env:TEMP\llvm-mingw.zip" -DestinationPath "C:\llvm-mingw-root" -Force
+          $dir = (Get-ChildItem "C:\llvm-mingw-root" | Select-Object -First 1).FullName
+          Move-Item -Path $dir -Destination "C:\llvm-mingw"
+          "C:\llvm-mingw\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Configure & Build NT 3.1 Artifacts (with PE 3.10 Audit)
+        run: |
+          cmake --preset win11-nt31-clang-x86 -DCUI_MINGW_SYSROOT=C:/llvm-mingw/i686-w64-mingw32
+          cmake --build --preset win11-nt31-clang-x86
+          ctest --test-dir build/win11-nt31-clang-x86 --output-on-failure
