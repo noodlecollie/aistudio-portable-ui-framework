@@ -179,7 +179,31 @@ cmake --preset ubuntu-nt31-clang-x86
 cmake --build --preset ubuntu-nt31-clang-x86 --target nt31_agent
 ```
 
-Copy `build/ubuntu-nt31-clang-x86/nt31_agent.exe` into the NT 3.1 guest (e.g. `C:\CUI\nt31_agent.exe`) and add it to the Startup group (or launch it on the logged-in desktop).
+Create a floppy disk image containing the guest agent.
+
+```bash
+mv nt31_agent.exe cuiagent.exe
+qemu-img create -f raw cuiagent.img 1440K
+mformat -i cuiagent.img -f 1440 ::
+mtools -c mcopy -i cuiagent.img cuiagent.exe ::
+mdir -i cuiagent.img ::
+
+# Start the machine with the image mounted:
+qemu-system-i386 \
+  -M pc -m 64 -cpu 486 \
+  -hda nt31-golden.qcow2 \
+  -net nic,model=ne2k_isa -net user \
+  -vga std \
+  -monitor stdio \
+  -rtc base=localtime \
+  -fda cuiagent.img
+```
+
+Copy `A:\cuiagent.exe` into the NT 3.1 guest (e.g. `C:\cui\cuiagent.exe`) and add it to the Startup group (or launch it on the logged-in desktop).
+
+Follow the steps [here](https://www.vbforums.com/showthread.php?30324-How-to-Startup-NT-without-needing-to-login) to enable `AutoAdminLogon` to bypass the Ctrl-Alt-Delete requirement on boot.
+
+Additionally, the time given to the system selection menu at boot can be reduced by going into `Control Panel` and then `System`, and reducing the countdown time in the settings window.
 
 ## 3. Save the Live `ready` Snapshot
 
