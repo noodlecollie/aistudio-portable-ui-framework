@@ -31,8 +31,8 @@ cui_win32_set_user_ptr(HWND hwnd, void *ptr)
 }
 
 ATOM
-cui_win32_register_class(HINSTANCE hinst, const char *class_utf8,
-                         WNDPROC proc, HBRUSH bg_brush)
+cui_win32_register_class(HINSTANCE hinst, const char *class_utf8, WNDPROC proc,
+                         HBRUSH bg_brush)
 {
   ATOM atom = 0;
 #if CUI_WIN32_ANSI_MODE
@@ -126,8 +126,8 @@ cui_win32_create_window(DWORD ex_style, const char *class_utf8,
       cui_free(cls_w);
       return NULL;
     }
-  hwnd = CreateWindowExW(ex_style, (LPCWSTR)cls_w, (LPCWSTR)txt_w, style, x,
-                         y, w, h, parent, menu_or_id, hinst, param);
+  hwnd = CreateWindowExW(ex_style, (LPCWSTR)cls_w, (LPCWSTR)txt_w, style, x, y,
+                         w, h, parent, menu_or_id, hinst, param);
   cui_free(txt_w);
   cui_free(cls_w);
 #endif
@@ -216,8 +216,7 @@ cui_win32_append_menu(HMENU hmenu, UINT flags, UINT_PTR id_or_sub,
 #if CUI_WIN32_ANSI_MODE
   {
     char *txt_a = NULL;
-    if(cui_utf8_to_ansi(label_utf8 ? label_utf8 : "", &txt_a, NULL)
-       == CUI_OK)
+    if(cui_utf8_to_ansi(label_utf8 ? label_utf8 : "", &txt_a, NULL) == CUI_OK)
       {
         ok = AppendMenuA(hmenu, flags, id_or_sub, txt_a);
         cui_free(txt_a);
@@ -226,8 +225,7 @@ cui_win32_append_menu(HMENU hmenu, UINT flags, UINT_PTR id_or_sub,
 #else
   {
     uint16_t *txt_w = NULL;
-    if(cui_utf8_to_utf16(label_utf8 ? label_utf8 : "", &txt_w, NULL)
-       == CUI_OK)
+    if(cui_utf8_to_utf16(label_utf8 ? label_utf8 : "", &txt_w, NULL) == CUI_OK)
       {
         ok = AppendMenuW(hmenu, flags, id_or_sub, (LPCWSTR)txt_w);
         cui_free(txt_w);

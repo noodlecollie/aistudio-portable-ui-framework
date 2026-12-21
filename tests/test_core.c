@@ -95,8 +95,8 @@ build_test_rgba_png_2x1(uint8_t out[256])
   memset(ihdr, 0, sizeof(ihdr));
   write_be32(ihdr + 0, 2); /* width */
   write_be32(ihdr + 4, 1); /* height */
-  ihdr[8] = 8;              /* bit depth = 8 */
-  ihdr[9] = 6;              /* color type = 6 (RGBA with 8-bit alpha) */
+  ihdr[8] = 8;             /* bit depth = 8 */
+  ihdr[9] = 6;             /* color type = 6 (RGBA with 8-bit alpha) */
   pos = append_png_chunk(out, pos, "IHDR", ihdr, 13);
 
   idat[0] = 0x78;

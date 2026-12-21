@@ -38,6 +38,7 @@ jobs:
   # =========================================================================
   win11-host-win11-target:
     name: Win11 -> Win11 (MSVC ${{ matrix.arch }})
+    needs: c-code-style
     runs-on: windows-latest
     strategy:
       matrix:
@@ -67,6 +68,7 @@ jobs:
   # =========================================================================
   ubuntu-host-win11-target:
     name: Ubuntu 24.04 -> Win11 (LLVM-MinGW ${{ matrix.arch }})
+    needs: c-code-style
     runs-on: ubuntu-24.04
     strategy:
       matrix:
@@ -111,6 +113,7 @@ jobs:
   # =========================================================================
   ubuntu-host-nt31-target:
     name: Ubuntu 24.04 -> Win NT 3.1 x86 (Clang + MinGW-w64)
+    needs: c-code-style
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -169,6 +172,7 @@ jobs:
   # =========================================================================
   win11-host-nt31-target:
     name: Win11 -> Win NT 3.1 x86 (Clang + MinGW-w64)
+    needs: c-code-style
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

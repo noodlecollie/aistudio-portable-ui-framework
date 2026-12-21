@@ -252,8 +252,8 @@ cui_main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                     if(cui_win32_get_window_text_utf8(ctrl_hwnd, &raw_utf8)
                        == CUI_OK)
                       {
-                        cui_core_dispatch_text_area_changed(
-                            (cui_text_area *)w, raw_utf8);
+                        cui_core_dispatch_text_area_changed((cui_text_area *)w,
+                                                            raw_utf8);
                         cui_free(raw_utf8);
                       }
                     return 0;
@@ -541,8 +541,8 @@ win32_widget_create(cui_window *win, cui_widget_header *widget)
         const char *txt = cui_label_get_text(lbl);
         if(!lbl->_priv.text_copy)
           {
-            cui_result r = cui_utf8_copy_bounded(
-                txt, CUI_SHORT_TEXT_MAX_BYTES, &lbl->_priv.text_copy, NULL);
+            cui_result r = cui_utf8_copy_bounded(txt, CUI_SHORT_TEXT_MAX_BYTES,
+                                                 &lbl->_priv.text_copy, NULL);
             if(r != CUI_OK)
               {
                 return r;
@@ -573,8 +573,8 @@ win32_widget_create(cui_window *win, cui_widget_header *widget)
         const char *txt = cui_button_get_text(btn);
         if(!btn->_priv.text_copy)
           {
-            cui_result r = cui_utf8_copy_bounded(
-                txt, CUI_SHORT_TEXT_MAX_BYTES, &btn->_priv.text_copy, NULL);
+            cui_result r = cui_utf8_copy_bounded(txt, CUI_SHORT_TEXT_MAX_BYTES,
+                                                 &btn->_priv.text_copy, NULL);
             if(r != CUI_OK)
               {
                 return r;

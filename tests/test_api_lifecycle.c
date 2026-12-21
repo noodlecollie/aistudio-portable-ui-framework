@@ -113,8 +113,7 @@ test_full_widget_menu_layout_and_zero_leaks(void)
   cui_button_init(&btn_save, "Save", on_btn_click, &ctx);
 
   CUI_CHECK_EQ(cui_form_add_row(&form, CUI_WIDGET(&lbl_name),
-                                CUI_WIDGET(&notes),
-                                cui_track_weight(1.0f)),
+                                CUI_WIDGET(&notes), cui_track_weight(1.0f)),
                CUI_OK);
   CUI_CHECK_EQ(cui_grid_add(&root_grid, CUI_WIDGET(&form), 0, 0), CUI_OK);
   CUI_CHECK_EQ(cui_grid_add(&root_grid, CUI_WIDGET(&btn_save), 1, 0), CUI_OK);

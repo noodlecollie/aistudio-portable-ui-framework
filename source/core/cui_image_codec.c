@@ -547,8 +547,8 @@ zlib_inflate(const uint8_t *zdata, size_t zsize, size_t expected_max,
 
           if(!huff_build(&lit_tree, lit_lengths, 288)
              || !huff_build(&dist_tree, dist_lengths, 32)
-             || !inflate_huffman_block(&br, &lit_tree, &dist_tree, &buf,
-                                       &len, &cap, expected_max))
+             || !inflate_huffman_block(&br, &lit_tree, &dist_tree, &buf, &len,
+                                       &cap, expected_max))
             {
               cui_free(buf);
               return CUI_ERR_CORRUPT_DATA;
@@ -667,8 +667,8 @@ zlib_inflate(const uint8_t *zdata, size_t zsize, size_t expected_max,
 
           if(!huff_build(&lit_tree, lengths, (int)hlit)
              || !huff_build(&dist_tree, lengths + hlit, (int)hdist)
-             || !inflate_huffman_block(&br, &lit_tree, &dist_tree, &buf,
-                                       &len, &cap, expected_max))
+             || !inflate_huffman_block(&br, &lit_tree, &dist_tree, &buf, &len,
+                                       &cap, expected_max))
             {
               cui_free(buf);
               return CUI_ERR_CORRUPT_DATA;
@@ -1027,8 +1027,8 @@ decode_png(const uint8_t *data, size_t size, cui_color bg,
 }
 
 cui_result
-cui_image_decode_memory(const uint8_t *data, size_t size,
-                        cui_color background, cui_decoded_dib *out_dib)
+cui_image_decode_memory(const uint8_t *data, size_t size, cui_color background,
+                        cui_decoded_dib *out_dib)
 {
   if(!data || size < 8u || !out_dib)
     {
