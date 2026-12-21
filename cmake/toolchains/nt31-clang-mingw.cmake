@@ -41,7 +41,7 @@ endif()
 
 # Enforce 486-compatible instruction generation (no CMOV/SSE instructions)
 # and strict NT 3.1 header visibility.
-set(_nt31_flags "--target=i686-w64-mingw32 -march=i486 -mtune=i486 -mno-sse -mno-mmx -D_WIN32_WINNT=0x0301 -DWINVER=0x0301")
+set(_nt31_flags "--target=i686-w64-mingw32 -march=i486 -mtune=i486 -mno-sse -mno-mmx -D_WIN32_WINNT=0x0301 -DWINVER=0x0301 -D__USE_MINGW_ANSI_STDIO=0")
 set(_nt31_link_flags "--target=i686-w64-mingw32 -fuse-ld=lld")
 
 if(CUI_MINGW_SYSROOT AND EXISTS "${CUI_MINGW_SYSROOT}")

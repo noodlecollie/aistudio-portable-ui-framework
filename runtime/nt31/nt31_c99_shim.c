@@ -268,4 +268,52 @@ __moddi3 (int64_t a, int64_t b)
   return neg ? -(int64_t)r : (int64_t)r;
 }
 
+/*
+ * MinGW/Clang may emit a call to __main (COFF symbol ___main) from main()
+ * when targeting i686-w64-mingw32. Provide a no-op stub under -nostdlib.
+ */
+void
+__main (void)
+{
+}
+
+/*
+ * Some MinGW-w64 <stdio.h> configurations redirect snprintf/vsnprintf to
+ * __ms_* or __mingw_* helper symbols that normally live in libmingwex.a.
+ * Forward them to our crtdll-backed C99 vsnprintf implementation.
+ */
+int
+__ms_vsnprintf (char *buf, size_t size, const char *fmt, va_list ap)
+{
+  return vsnprintf (buf, size, fmt, ap);
+}
+
+int
+__ms_snprintf (char *buf, size_t size, const char *fmt, ...)
+{
+  va_list ap;
+  int res;
+  va_start (ap, fmt);
+  res = vsnprintf (buf, size, fmt, ap);
+  va_end (ap);
+  return res;
+}
+
+int
+__mingw_vsnprintf (char *buf, size_t size, const char *fmt, va_list ap)
+{
+  return vsnprintf (buf, size, fmt, ap);
+}
+
+int
+__mingw_snprintf (char *buf, size_t size, const char *fmt, ...)
+{
+  va_list ap;
+  int res;
+  va_start (ap, fmt);
+  res = vsnprintf (buf, size, fmt, ap);
+  va_end (ap);
+  return res;
+}
+
 #endif /* __i386__ */
