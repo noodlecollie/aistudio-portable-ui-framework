@@ -95,8 +95,8 @@ static cui_result alloc_dib_from_rgba(const uint8_t *rgba_top_down,
  * BMP Decoder (Uncompressed 24-bit and 32-bit DIB)
  * ========================================================================= */
 
-static cui_result decode_bmp(const uint8_t *data, size_t size, cui_color bg,
-    cui_decoded_dib *out_dib)
+static cui_result decode_bmp(
+    const uint8_t *data, size_t size, cui_color bg, cui_decoded_dib *out_dib)
 {
   uint32_t pixel_offset;
   uint32_t dib_size;
@@ -256,8 +256,8 @@ typedef struct cui_huff_tree
   int max_bits;
 } cui_huff_tree;
 
-static bool huff_build(cui_huff_tree *tree, const uint8_t *lengths,
-    int num_syms)
+static bool huff_build(
+    cui_huff_tree *tree, const uint8_t *lengths, int num_syms)
 {
   uint16_t offsets[CUI_HUFF_MAX_BITS + 1];
   int i;
@@ -303,8 +303,8 @@ static bool huff_build(cui_huff_tree *tree, const uint8_t *lengths,
   return true;
 }
 
-static bool huff_decode(cui_bit_reader *br, const cui_huff_tree *tree,
-    int *out_sym)
+static bool huff_decode(
+    cui_bit_reader *br, const cui_huff_tree *tree, int *out_sym)
 {
   int code = 0;
   int first = 0;
@@ -332,8 +332,8 @@ static bool huff_decode(cui_bit_reader *br, const cui_huff_tree *tree,
   return false;
 }
 
-static bool out_append_byte(uint8_t **buf, size_t *len, size_t *cap, uint8_t b,
-    size_t max_out)
+static bool out_append_byte(
+    uint8_t **buf, size_t *len, size_t *cap, uint8_t b, size_t max_out)
 {
   if(*len >= max_out)
   {
@@ -697,8 +697,8 @@ static uint8_t paeth_predictor(int a, int b, int c)
   return (uint8_t)c;
 }
 
-static cui_result decode_png(const uint8_t *data, size_t size, cui_color bg,
-    cui_decoded_dib *out_dib)
+static cui_result decode_png(
+    const uint8_t *data, size_t size, cui_color bg, cui_decoded_dib *out_dib)
 {
   static const uint8_t png_sig[8] = { 137, 80, 78, 71, 13, 10, 26, 10 };
   size_t pos = 8;

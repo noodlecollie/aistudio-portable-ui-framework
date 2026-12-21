@@ -199,8 +199,8 @@ static void handle_client(SOCKET client)
     {
       fwrite(bin_buf, 1, bin_len, fp);
       fclose(fp);
-      run_binary_and_capture(exe_path, &exit_code, out_buf,
-          AGENT_MAX_OUT_BYTES, &out_len);
+      run_binary_and_capture(
+          exe_path, &exit_code, out_buf, AGENT_MAX_OUT_BYTES, &out_len);
       DeleteFileA(exe_path);
     }
     store_le32(resp_hdr + 0, exit_code);

@@ -34,14 +34,14 @@ extern "C"
   struct cui_menu_item;
 
   /* Callback signatures */
-  typedef void (*cui_window_close_fn)(struct cui_window *window,
-      void *user_data);
-  typedef void (*cui_button_click_fn)(struct cui_button *button,
-      void *user_data);
-  typedef void (*cui_text_change_fn)(struct cui_text_area *text_area,
-      void *user_data);
-  typedef void (*cui_menu_select_fn)(struct cui_menu_item *item,
-      void *user_data);
+  typedef void (*cui_window_close_fn)(
+      struct cui_window *window, void *user_data);
+  typedef void (*cui_button_click_fn)(
+      struct cui_button *button, void *user_data);
+  typedef void (*cui_text_change_fn)(
+      struct cui_text_area *text_area, void *user_data);
+  typedef void (*cui_menu_select_fn)(
+      struct cui_menu_item *item, void *user_data);
 
   /* =========================================================================
    * Menus (Menu Bar, Submenus, Checkable Items, Right-Click Context Menus)
@@ -101,8 +101,8 @@ extern "C"
       cui_menu_select_fn on_select, void *user_data);
   void cui_menu_item_init_checkable(cui_menu_item *item, const char *label,
       bool initial_checked, cui_menu_select_fn on_select, void *user_data);
-  void cui_menu_item_init_submenu(cui_menu_item *item, const char *label,
-      cui_menu *submenu);
+  void cui_menu_item_init_submenu(
+      cui_menu_item *item, const char *label, cui_menu *submenu);
   void cui_menu_item_init_separator(cui_menu_item *item);
 
   cui_result cui_menu_add_item(cui_menu *menu, cui_menu_item *item);
@@ -191,13 +191,13 @@ extern "C"
    * Sets the text area content (UTF-8). Line endings are normalized to '\n',
    * and text exceeding CUI_TEXT_AREA_MAX_BYTES returns CUI_ERR_LIMIT_EXCEEDED.
    */
-  cui_result cui_text_area_set_text(cui_text_area *text_area,
-      const char *utf8_text);
+  cui_result cui_text_area_set_text(
+      cui_text_area *text_area, const char *utf8_text);
   /* Returns internally-owned normalized UTF-8 text (always '\n' line endings).
    */
   const char *cui_text_area_get_text(const cui_text_area *text_area);
-  cui_result cui_text_area_set_read_only(cui_text_area *text_area,
-      bool read_only);
+  cui_result cui_text_area_set_read_only(
+      cui_text_area *text_area, bool read_only);
 
   /* =========================================================================
    * Image Control (BMP & 8-bit Alpha PNG)
@@ -230,8 +230,8 @@ extern "C"
    * Grayscale+Alpha, or Palette) from memory. 8-bit alpha is composited
    * against `image->background` at load time.
    */
-  cui_result cui_image_load_memory(cui_image *image, const uint8_t *data,
-      size_t size);
+  cui_result cui_image_load_memory(
+      cui_image *image, const uint8_t *data, size_t size);
   cui_result cui_image_load_file(cui_image *image, const char *utf8_path);
   uint32_t cui_image_get_width(const cui_image *image);
   uint32_t cui_image_get_height(const cui_image *image);
@@ -265,17 +265,17 @@ extern "C"
     } _priv;
   } cui_window;
 
-  void cui_window_init(cui_window *window, const char *title, cui_unit width,
-      cui_unit height);
+  void cui_window_init(
+      cui_window *window, const char *title, cui_unit width, cui_unit height);
   cui_result cui_window_create(cui_window *window);
   void cui_window_destroy(cui_window *window);
   cui_result cui_window_set_title(cui_window *window, const char *utf8_title);
   const char *cui_window_get_title(const cui_window *window);
-  cui_result cui_window_set_root(cui_window *window,
-      cui_widget_header *root_widget);
+  cui_result cui_window_set_root(
+      cui_window *window, cui_widget_header *root_widget);
   cui_result cui_window_set_menu_bar(cui_window *window, cui_menu *menu_bar);
-  cui_result cui_window_set_context_menu(cui_window *window,
-      cui_menu *context_menu);
+  cui_result cui_window_set_context_menu(
+      cui_window *window, cui_menu *context_menu);
   cui_result cui_window_relayout(cui_window *window);
   cui_rect cui_window_get_client_rect(const cui_window *window);
 

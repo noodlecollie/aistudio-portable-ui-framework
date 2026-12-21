@@ -145,8 +145,8 @@ cui_result cui_grid_init(cui_grid_layout *grid, uint32_t rows, uint32_t cols)
   return CUI_OK;
 }
 
-cui_result cui_grid_set_row(cui_grid_layout *grid, uint32_t row,
-    cui_track_spec spec)
+cui_result cui_grid_set_row(
+    cui_grid_layout *grid, uint32_t row, cui_track_spec spec)
 {
   if(!grid || row >= grid->_priv.row_count)
   {
@@ -156,8 +156,8 @@ cui_result cui_grid_set_row(cui_grid_layout *grid, uint32_t row,
   return CUI_OK;
 }
 
-cui_result cui_grid_set_col(cui_grid_layout *grid, uint32_t col,
-    cui_track_spec spec)
+cui_result cui_grid_set_col(
+    cui_grid_layout *grid, uint32_t col, cui_track_spec spec)
 {
   if(!grid || col >= grid->_priv.col_count)
   {
@@ -322,8 +322,8 @@ cui_result cui_layout_realize_tree(cui_window *win, cui_widget_header *node)
   return CUI_OK;
 }
 
-cui_result cui_layout_apply_tree(cui_widget_header *node, cui_rect bounds,
-    float scale)
+cui_result cui_layout_apply_tree(
+    cui_widget_header *node, cui_rect bounds, float scale)
 {
   if(!node)
   {
@@ -422,8 +422,8 @@ cui_result cui_layout_apply_tree(cui_widget_header *node, cui_rect bounds,
         r.y = row_pos[i];
         r.width = col_size[0];
         r.height = row_size[i];
-        res = cui_layout_apply_tree(form->_priv.rows[i].label_widget, r,
-            scale);
+        res = cui_layout_apply_tree(
+            form->_priv.rows[i].label_widget, r, scale);
         if(res != CUI_OK)
         {
           return res;
@@ -436,8 +436,8 @@ cui_result cui_layout_apply_tree(cui_widget_header *node, cui_rect bounds,
         r.y = row_pos[i];
         r.width = col_size[1];
         r.height = row_size[i];
-        res = cui_layout_apply_tree(form->_priv.rows[i].field_widget, r,
-            scale);
+        res = cui_layout_apply_tree(
+            form->_priv.rows[i].field_widget, r, scale);
         if(res != CUI_OK)
         {
           return res;

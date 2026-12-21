@@ -109,8 +109,8 @@ static size_t utf8_encode_cp(uint32_t cp, uint8_t out[4])
   return 4;
 }
 
-cui_result cui_utf8_copy_bounded(const char *src, size_t max_bytes,
-    char **out_copy, size_t *out_len)
+cui_result cui_utf8_copy_bounded(
+    const char *src, size_t max_bytes, char **out_copy, size_t *out_len)
 {
   const uint8_t *p;
   size_t needed = 0;
@@ -163,8 +163,8 @@ cui_result cui_utf8_copy_bounded(const char *src, size_t max_bytes,
   return CUI_OK;
 }
 
-cui_result cui_utf8_normalize_lf(const char *src, size_t max_bytes,
-    char **out_copy, size_t *out_len)
+cui_result cui_utf8_normalize_lf(
+    const char *src, size_t max_bytes, char **out_copy, size_t *out_len)
 {
   const uint8_t *p;
   size_t needed = 0;
@@ -307,8 +307,8 @@ cui_result cui_utf8_to_crlf(const char *src, char **out_copy, size_t *out_len)
   return CUI_OK;
 }
 
-cui_result cui_utf8_to_utf16(const char *utf8, uint16_t **out_utf16,
-    size_t *out_units)
+cui_result cui_utf8_to_utf16(
+    const char *utf8, uint16_t **out_utf16, size_t *out_units)
 {
   const uint8_t *p;
   size_t count = 0;
@@ -362,8 +362,8 @@ cui_result cui_utf8_to_utf16(const char *utf8, uint16_t **out_utf16,
   return CUI_OK;
 }
 
-cui_result cui_utf16_to_utf8(const uint16_t *utf16, size_t units,
-    char **out_utf8, size_t *out_bytes)
+cui_result cui_utf16_to_utf8(
+    const uint16_t *utf16, size_t units, char **out_utf8, size_t *out_bytes)
 {
   size_t i;
   size_t needed = 0;
@@ -469,8 +469,8 @@ static uint8_t cp_to_cp1252(uint32_t cp)
   return (uint8_t)'?';
 }
 
-cui_result cui_utf8_to_ansi(const char *utf8, char **out_ansi,
-    size_t *out_bytes)
+cui_result cui_utf8_to_ansi(
+    const char *utf8, char **out_ansi, size_t *out_bytes)
 {
   const uint8_t *p;
   size_t count = 0;
@@ -515,8 +515,8 @@ cui_result cui_utf8_to_ansi(const char *utf8, char **out_ansi,
   return CUI_OK;
 }
 
-cui_result cui_ansi_to_utf8(const char *ansi, size_t bytes, char **out_utf8,
-    size_t *out_bytes)
+cui_result cui_ansi_to_utf8(
+    const char *ansi, size_t bytes, char **out_utf8, size_t *out_bytes)
 {
   size_t i;
   size_t needed = 0;

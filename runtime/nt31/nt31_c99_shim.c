@@ -229,8 +229,8 @@ __asm__ (".globl __alloca\n"
          "  ret\n");
 /* clang-format on */
 
-static void udivmod64(uint64_t num, uint64_t den, uint64_t *q_out,
-    uint64_t *r_out)
+static void udivmod64(
+    uint64_t num, uint64_t den, uint64_t *q_out, uint64_t *r_out)
 {
   uint64_t q = 0;
   uint64_t r = 0;

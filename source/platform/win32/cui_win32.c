@@ -40,8 +40,8 @@ static void apply_font_to_children(cui_window *win)
   }
 }
 
-static void show_context_menu_at_client(cui_window *win, HWND source_hwnd,
-    int x, int y)
+static void show_context_menu_at_client(
+    cui_window *win, HWND source_hwnd, int x, int y)
 {
   POINT pt;
   HMENU hpopup;
@@ -115,8 +115,8 @@ static cui_result rebuild_image_bitmap(cui_image *img)
   return CUI_OK;
 }
 
-static LRESULT CALLBACK cui_image_wnd_proc(HWND hwnd, UINT msg, WPARAM wp,
-    LPARAM lp)
+static LRESULT CALLBACK cui_image_wnd_proc(
+    HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
   cui_image *img = (cui_image *)cui_win32_get_user_ptr(hwnd);
 
@@ -145,8 +145,8 @@ static LRESULT CALLBACK cui_image_wnd_proc(HWND hwnd, UINT msg, WPARAM wp,
         HDC mem_dc = CreateCompatibleDC(hdc);
         if(mem_dc)
         {
-          HGDIOBJ old_obj = SelectObject(mem_dc,
-              (HBITMAP)img->_priv.native_bitmap);
+          HGDIOBJ old_obj = SelectObject(
+              mem_dc, (HBITMAP)img->_priv.native_bitmap);
           BitBlt(hdc, 0, 0, (int)img->_priv.width, (int)img->_priv.height,
               mem_dc, 0, 0, SRCCOPY);
           SelectObject(mem_dc, old_obj);
@@ -178,8 +178,8 @@ static LRESULT CALLBACK cui_image_wnd_proc(HWND hwnd, UINT msg, WPARAM wp,
     {
       int x = (int)(short)LOWORD(lp);
       int y = (int)(short)HIWORD(lp);
-      show_context_menu_at_client((cui_window *)img->base._priv.owner_window,
-          hwnd, x, y);
+      show_context_menu_at_client(
+          (cui_window *)img->base._priv.owner_window, hwnd, x, y);
       return 0;
     }
     break;
@@ -194,8 +194,8 @@ static LRESULT CALLBACK cui_image_wnd_proc(HWND hwnd, UINT msg, WPARAM wp,
  * Main Window Procedure
  * ========================================================================= */
 
-static LRESULT CALLBACK cui_main_wnd_proc(HWND hwnd, UINT msg, WPARAM wp,
-    LPARAM lp)
+static LRESULT CALLBACK cui_main_wnd_proc(
+    HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
   cui_window *win = (cui_window *)cui_win32_get_user_ptr(hwnd);
 
@@ -418,8 +418,8 @@ static void win32_window_destroy(cui_window *win)
   }
 }
 
-static cui_result win32_window_set_title(cui_window *win,
-    const char *utf8_title)
+static cui_result win32_window_set_title(
+    cui_window *win, const char *utf8_title)
 {
   if(!win || !win->_priv.native_handle)
   {
@@ -453,8 +453,8 @@ static cui_result win32_window_apply_scale(cui_window *win, float scale)
   return CUI_OK;
 }
 
-static cui_result win32_window_set_menu_bar(cui_window *win,
-    cui_menu *menu_bar)
+static cui_result win32_window_set_menu_bar(
+    cui_window *win, cui_menu *menu_bar)
 {
   if(!win || !win->_priv.native_handle || !menu_bar
      || !menu_bar->_priv.native_handle)
@@ -470,8 +470,8 @@ static cui_result win32_window_set_menu_bar(cui_window *win,
   {
     RECT rc;
     GetClientRect((HWND)win->_priv.native_handle, &rc);
-    cui_core_dispatch_window_resize(win, rc.right - rc.left,
-        rc.bottom - rc.top);
+    cui_core_dispatch_window_resize(
+        win, rc.right - rc.left, rc.bottom - rc.top);
   }
   return CUI_OK;
 }
@@ -512,8 +512,8 @@ static cui_result win32_poll_events(cui_window *win)
   return CUI_OK;
 }
 
-static cui_result win32_widget_create(cui_window *win,
-    cui_widget_header *widget)
+static cui_result win32_widget_create(
+    cui_window *win, cui_widget_header *widget)
 {
   HWND parent = (HWND)win->_priv.native_handle;
   HWND hwnd = NULL;
@@ -528,8 +528,8 @@ static cui_result win32_widget_create(cui_window *win,
     const char *txt = cui_label_get_text(lbl);
     if(!lbl->_priv.text_copy)
     {
-      cui_result r = cui_utf8_copy_bounded(txt, CUI_SHORT_TEXT_MAX_BYTES,
-          &lbl->_priv.text_copy, NULL);
+      cui_result r = cui_utf8_copy_bounded(
+          txt, CUI_SHORT_TEXT_MAX_BYTES, &lbl->_priv.text_copy, NULL);
       if(r != CUI_OK)
       {
         return r;
@@ -559,8 +559,8 @@ static cui_result win32_widget_create(cui_window *win,
     const char *txt = cui_button_get_text(btn);
     if(!btn->_priv.text_copy)
     {
-      cui_result r = cui_utf8_copy_bounded(txt, CUI_SHORT_TEXT_MAX_BYTES,
-          &btn->_priv.text_copy, NULL);
+      cui_result r = cui_utf8_copy_bounded(
+          txt, CUI_SHORT_TEXT_MAX_BYTES, &btn->_priv.text_copy, NULL);
       if(r != CUI_OK)
       {
         return r;
@@ -603,8 +603,8 @@ static cui_result win32_widget_create(cui_window *win,
     if(hwnd)
     {
       /* Enforce the 32,767 contract consistently across NT 3.1..Win11 */
-      cui_win32_send_message(hwnd, EM_LIMITTEXT,
-          (WPARAM)CUI_TEXT_AREA_MAX_BYTES, 0);
+      cui_win32_send_message(
+          hwnd, EM_LIMITTEXT, (WPARAM)CUI_TEXT_AREA_MAX_BYTES, 0);
     }
     break;
   }
@@ -637,8 +637,8 @@ static cui_result win32_widget_create(cui_window *win,
 
   if(win->_priv.native_font)
   {
-    cui_win32_send_message(hwnd, WM_SETFONT, (WPARAM)win->_priv.native_font,
-        (LPARAM)FALSE);
+    cui_win32_send_message(
+        hwnd, WM_SETFONT, (WPARAM)win->_priv.native_font, (LPARAM)FALSE);
   }
   if(!widget->_priv.enabled)
   {
@@ -665,8 +665,8 @@ static void win32_widget_destroy(cui_widget_header *widget)
   }
 }
 
-static cui_result win32_widget_set_rect(cui_widget_header *widget,
-    cui_rect rect)
+static cui_result win32_widget_set_rect(
+    cui_widget_header *widget, cui_rect rect)
 {
   if(!widget || !widget->_priv.native_handle)
   {
@@ -678,8 +678,8 @@ static cui_result win32_widget_set_rect(cui_widget_header *widget,
   return CUI_OK;
 }
 
-static cui_result win32_widget_set_enabled(cui_widget_header *widget,
-    bool enabled)
+static cui_result win32_widget_set_enabled(
+    cui_widget_header *widget, bool enabled)
 {
   if(!widget || !widget->_priv.native_handle)
   {
@@ -695,27 +695,27 @@ static cui_result win32_label_set_text(cui_label *label, const char *utf8_text)
   {
     return CUI_OK;
   }
-  return cui_win32_set_window_text((HWND)label->base._priv.native_handle,
-      utf8_text)
+  return cui_win32_set_window_text(
+      (HWND)label->base._priv.native_handle, utf8_text)
              ? CUI_OK
              : CUI_ERR_PLATFORM;
 }
 
-static cui_result win32_button_set_text(cui_button *button,
-    const char *utf8_text)
+static cui_result win32_button_set_text(
+    cui_button *button, const char *utf8_text)
 {
   if(!button || !button->base._priv.native_handle)
   {
     return CUI_OK;
   }
-  return cui_win32_set_window_text((HWND)button->base._priv.native_handle,
-      utf8_text)
+  return cui_win32_set_window_text(
+      (HWND)button->base._priv.native_handle, utf8_text)
              ? CUI_OK
              : CUI_ERR_PLATFORM;
 }
 
-static cui_result win32_text_area_set_text(cui_text_area *ta,
-    const char *utf8_text)
+static cui_result win32_text_area_set_text(
+    cui_text_area *ta, const char *utf8_text)
 {
   char *crlf = NULL;
   BOOL ok;
@@ -732,8 +732,8 @@ static cui_result win32_text_area_set_text(cui_text_area *ta,
   return ok ? CUI_OK : CUI_ERR_PLATFORM;
 }
 
-static cui_result win32_text_area_set_read_only(cui_text_area *ta,
-    bool read_only)
+static cui_result win32_text_area_set_read_only(
+    cui_text_area *ta, bool read_only)
 {
   if(!ta || !ta->base._priv.native_handle)
   {

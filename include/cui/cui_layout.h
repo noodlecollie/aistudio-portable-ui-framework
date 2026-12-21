@@ -30,8 +30,7 @@ extern "C"
                             DPI-independent size */
   } cui_track_spec;
 
-  static inline cui_track_spec
-  cui_track_weight(float weight)
+  static inline cui_track_spec cui_track_weight(float weight)
   {
     cui_track_spec spec;
     spec.weight = weight > 0.0f ? weight : 1.0f;
@@ -39,8 +38,7 @@ extern "C"
     return spec;
   }
 
-  static inline cui_track_spec
-  cui_track_fixed(cui_unit units)
+  static inline cui_track_spec cui_track_fixed(cui_unit units)
   {
     cui_track_spec spec;
     spec.weight = 0.0f;
@@ -85,12 +83,12 @@ extern "C"
     } _priv;
   } cui_grid_layout;
 
-  cui_result cui_grid_init(cui_grid_layout *grid, uint32_t rows,
-      uint32_t cols);
-  cui_result cui_grid_set_row(cui_grid_layout *grid, uint32_t row,
-      cui_track_spec spec);
-  cui_result cui_grid_set_col(cui_grid_layout *grid, uint32_t col,
-      cui_track_spec spec);
+  cui_result cui_grid_init(
+      cui_grid_layout *grid, uint32_t rows, uint32_t cols);
+  cui_result cui_grid_set_row(
+      cui_grid_layout *grid, uint32_t row, cui_track_spec spec);
+  cui_result cui_grid_set_col(
+      cui_grid_layout *grid, uint32_t col, cui_track_spec spec);
   cui_result cui_grid_add(cui_grid_layout *grid, cui_widget_header *widget,
       uint32_t row, uint32_t col);
   cui_result cui_grid_add_span(cui_grid_layout *grid,

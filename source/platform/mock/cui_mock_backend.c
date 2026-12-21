@@ -68,8 +68,8 @@ static void mock_window_destroy(cui_window *win)
   mock_free_handle(&win->_priv.native_font);
 }
 
-static cui_result mock_window_set_title(cui_window *win,
-    const char *utf8_title)
+static cui_result mock_window_set_title(
+    cui_window *win, const char *utf8_title)
 {
   (void)win;
   (void)utf8_title;
@@ -107,8 +107,8 @@ static cui_result mock_poll_events(cui_window *win)
   return CUI_OK;
 }
 
-static cui_result mock_widget_create(cui_window *win,
-    cui_widget_header *widget)
+static cui_result mock_widget_create(
+    cui_window *win, cui_widget_header *widget)
 {
   (void)win;
   widget->_priv.native_handle = mock_alloc_handle();
@@ -168,15 +168,15 @@ static void mock_widget_destroy(cui_widget_header *widget)
   mock_free_handle(&widget->_priv.native_handle);
 }
 
-static cui_result mock_widget_set_rect(cui_widget_header *widget,
-    cui_rect rect)
+static cui_result mock_widget_set_rect(
+    cui_widget_header *widget, cui_rect rect)
 {
   widget->_priv.last_rect = rect;
   return CUI_OK;
 }
 
-static cui_result mock_widget_set_enabled(cui_widget_header *widget,
-    bool enabled)
+static cui_result mock_widget_set_enabled(
+    cui_widget_header *widget, bool enabled)
 {
   widget->_priv.enabled = enabled;
   return CUI_OK;
@@ -189,24 +189,24 @@ static cui_result mock_label_set_text(cui_label *label, const char *utf8_text)
   return CUI_OK;
 }
 
-static cui_result mock_button_set_text(cui_button *button,
-    const char *utf8_text)
+static cui_result mock_button_set_text(
+    cui_button *button, const char *utf8_text)
 {
   (void)button;
   (void)utf8_text;
   return CUI_OK;
 }
 
-static cui_result mock_text_area_set_text(cui_text_area *ta,
-    const char *utf8_text)
+static cui_result mock_text_area_set_text(
+    cui_text_area *ta, const char *utf8_text)
 {
   (void)ta;
   (void)utf8_text;
   return CUI_OK;
 }
 
-static cui_result mock_text_area_set_read_only(cui_text_area *ta,
-    bool read_only)
+static cui_result mock_text_area_set_read_only(
+    cui_text_area *ta, bool read_only)
 {
   (void)ta;
   (void)read_only;

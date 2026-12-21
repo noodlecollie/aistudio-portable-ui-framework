@@ -345,8 +345,8 @@ cui_menu_item *cui_core_find_menu_item_by_id(uint32_t command_id)
   return NULL;
 }
 
-void cui_core_dispatch_window_resize(cui_window *win, int32_t width,
-    int32_t height)
+void cui_core_dispatch_window_resize(
+    cui_window *win, int32_t width, int32_t height)
 {
   if(!win)
   {
@@ -388,8 +388,8 @@ void cui_core_dispatch_button_click(cui_button *btn)
   }
 }
 
-void cui_core_dispatch_text_area_changed(cui_text_area *ta,
-    const char *raw_utf8)
+void cui_core_dispatch_text_area_changed(
+    cui_text_area *ta, const char *raw_utf8)
 {
   char *normalized = NULL;
   size_t norm_len = 0;
@@ -503,8 +503,8 @@ void cui_menu_item_init_checkable(cui_menu_item *item, const char *label,
   item->user_data = user_data;
 }
 
-void cui_menu_item_init_submenu(cui_menu_item *item, const char *label,
-    cui_menu *submenu)
+void cui_menu_item_init_submenu(
+    cui_menu_item *item, const char *label, cui_menu *submenu)
 {
   if(!item)
   {
@@ -610,8 +610,8 @@ cui_result cui_menu_item_set_enabled(cui_menu_item *item, bool enabled)
   return CUI_OK;
 }
 
-static cui_result realize_menu_tree(cui_window *win, cui_menu *menu,
-    bool is_popup)
+static cui_result realize_menu_tree(
+    cui_window *win, cui_menu *menu, bool is_popup)
 {
   size_t i;
   cui_result res;
@@ -624,8 +624,8 @@ static cui_result realize_menu_tree(cui_window *win, cui_menu *menu,
 
   if(!menu->_priv.title_copy && menu->title)
   {
-    res = cui_utf8_copy_bounded(menu->title, CUI_SHORT_TEXT_MAX_BYTES,
-        &menu->_priv.title_copy, NULL);
+    res = cui_utf8_copy_bounded(
+        menu->title, CUI_SHORT_TEXT_MAX_BYTES, &menu->_priv.title_copy, NULL);
     if(res != CUI_OK)
     {
       return res;
@@ -817,8 +817,8 @@ void cui_text_area_init(cui_text_area *text_area, const char *initial_text)
   text_area->initial_text = initial_text;
 }
 
-cui_result cui_text_area_set_text(cui_text_area *text_area,
-    const char *utf8_text)
+cui_result cui_text_area_set_text(
+    cui_text_area *text_area, const char *utf8_text)
 {
   char *copy = NULL;
   size_t len = 0;
@@ -867,8 +867,8 @@ const char *cui_text_area_get_text(const cui_text_area *text_area)
   return text_area->initial_text ? text_area->initial_text : "";
 }
 
-cui_result cui_text_area_set_read_only(cui_text_area *text_area,
-    bool read_only)
+cui_result cui_text_area_set_read_only(
+    cui_text_area *text_area, bool read_only)
 {
   if(!text_area)
   {
@@ -900,8 +900,8 @@ void cui_image_init(cui_image *image, cui_color background)
   image->background = background;
 }
 
-cui_result cui_image_load_memory(cui_image *image, const uint8_t *data,
-    size_t size)
+cui_result cui_image_load_memory(
+    cui_image *image, const uint8_t *data, size_t size)
 {
   cui_decoded_dib dib;
   cui_result res;
@@ -1007,8 +1007,8 @@ uint32_t cui_image_get_height(const cui_image *image)
  * Window Public API (Single Top-Level Window in Iteration 1)
  * ========================================================================= */
 
-void cui_window_init(cui_window *window, const char *title, cui_unit width,
-    cui_unit height)
+void cui_window_init(
+    cui_window *window, const char *title, cui_unit width, cui_unit height)
 {
   if(!window)
   {
@@ -1163,8 +1163,8 @@ const char *cui_window_get_title(const cui_window *window)
   return window->title ? window->title : "";
 }
 
-cui_result cui_window_set_root(cui_window *window,
-    cui_widget_header *root_widget)
+cui_result cui_window_set_root(
+    cui_window *window, cui_widget_header *root_widget)
 {
   cui_result res;
 
@@ -1214,8 +1214,8 @@ cui_result cui_window_set_menu_bar(cui_window *window, cui_menu *menu_bar)
   return CUI_OK;
 }
 
-cui_result cui_window_set_context_menu(cui_window *window,
-    cui_menu *context_menu)
+cui_result cui_window_set_context_menu(
+    cui_window *window, cui_menu *context_menu)
 {
   if(!g_cui.initialized)
   {
@@ -1239,8 +1239,8 @@ cui_result cui_window_relayout(cui_window *window)
   {
     return CUI_OK;
   }
-  return cui_layout_apply_tree(window->_priv.root_layout,
-      window->_priv.client_rect, g_cui.scale);
+  return cui_layout_apply_tree(
+      window->_priv.root_layout, window->_priv.client_rect, g_cui.scale);
 }
 
 cui_rect cui_window_get_client_rect(const cui_window *window)

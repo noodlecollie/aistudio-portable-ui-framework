@@ -168,12 +168,12 @@ static int test_win32_controls_and_parity(void)
   CUI_CHECK_EQ(st.clicks, 1);
 
   /* Synthesize menu bar & checkable menu & context menu commands */
-  SendMessageA(main_hwnd, WM_COMMAND, MAKEWPARAM(mi_act._priv.command_id, 0),
-      0);
-  SendMessageA(main_hwnd, WM_COMMAND, MAKEWPARAM(mi_ctx._priv.command_id, 0),
-      0);
-  SendMessageA(main_hwnd, WM_COMMAND, MAKEWPARAM(mi_chk._priv.command_id, 0),
-      0);
+  SendMessageA(
+      main_hwnd, WM_COMMAND, MAKEWPARAM(mi_act._priv.command_id, 0), 0);
+  SendMessageA(
+      main_hwnd, WM_COMMAND, MAKEWPARAM(mi_ctx._priv.command_id, 0), 0);
+  SendMessageA(
+      main_hwnd, WM_COMMAND, MAKEWPARAM(mi_chk._priv.command_id, 0), 0);
   CUI_CHECK_EQ(st.menu_actions, 2);
   CUI_CHECK_EQ(st.menu_checks, 1);
   CUI_CHECK(cui_menu_item_is_checked(&mi_chk) == true);

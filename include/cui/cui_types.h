@@ -63,8 +63,7 @@ extern "C"
   } cui_color;
 
   /* Convenience helper to construct a cui_color in strict C99. */
-  static inline cui_color
-  cui_rgb(uint8_t r, uint8_t g, uint8_t b)
+  static inline cui_color cui_rgb(uint8_t r, uint8_t g, uint8_t b)
   {
     cui_color c;
     c.r = r;

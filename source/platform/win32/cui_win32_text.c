@@ -28,8 +28,8 @@ void cui_win32_set_user_ptr(HWND hwnd, void *ptr)
 #endif
 }
 
-ATOM cui_win32_register_class(HINSTANCE hinst, const char *class_utf8,
-    WNDPROC proc, HBRUSH bg_brush)
+ATOM cui_win32_register_class(
+    HINSTANCE hinst, const char *class_utf8, WNDPROC proc, HBRUSH bg_brush)
 {
   ATOM atom = 0;
 #if CUI_WIN32_ANSI_MODE
@@ -192,8 +192,8 @@ cui_result cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8)
 #endif
 }
 
-BOOL cui_win32_append_menu(HMENU hmenu, UINT flags, UINT_PTR id_or_sub,
-    const char *label_utf8)
+BOOL cui_win32_append_menu(
+    HMENU hmenu, UINT flags, UINT_PTR id_or_sub, const char *label_utf8)
 {
   BOOL ok = FALSE;
   if((flags & MF_SEPARATOR) != 0u)
