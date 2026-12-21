@@ -35,7 +35,7 @@ Transcripts of all conversations from Google AI Studio can be found in the `aitr
    cmake --build --preset win11-msvc-x64
    ctest --test-dir build/win11-msvc-x64 --output-on-failure
    ```
-2. **Ubuntu 24.04 → Windows 11 (LLVM-MinGW x64 / x86)** *(install CMake 4.0+ via Kitware's `apt` repo)*:
+2. **Ubuntu 24.04 → Windows 11 (LLVM-MinGW x64 / x86)** *(install CMake 4.0+ via [Kitware's apt repo](https://apt.kitware.com/))*:
    ```bash
    cmake --preset ubuntu-win11-llvm-mingw-x64
    cmake --build --preset ubuntu-win11-llvm-mingw-x64
