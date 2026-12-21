@@ -70,9 +70,11 @@ if(CUI_TARGET_PLATFORM STREQUAL "NT31")
         runtime/nt31/nt31_crt0.c
         runtime/nt31/nt31_c99_shim.c
     )
+    # Use 0x0400 for MinGW-w64 header completeness (Ubuntu 24.04 fileapi.h /
+    # winreg.h); stock NT 3.1 RTM/SP3 APIs are enforced by audit_nt31_pe.py.
     target_compile_definitions(cui_nt31_runtime PRIVATE
-        _WIN32_WINNT=0x0301
-        WINVER=0x0301
+        _WIN32_WINNT=0x0400
+        WINVER=0x0400
     )
     target_compile_options(cui_nt31_runtime PRIVATE
         -std=c99
@@ -162,8 +164,8 @@ target_link_libraries(cui PRIVATE cui_strict_c99)
 
 if(CUI_TARGET_PLATFORM STREQUAL "NT31")
     target_compile_definitions(cui PRIVATE
-        _WIN32_WINNT=0x0301
-        WINVER=0x0301
+        _WIN32_WINNT=0x0400
+        WINVER=0x0400
         CUI_TARGET_NT31=1
     )
 elseif(CUI_TARGET_PLATFORM STREQUAL "WIN11")
@@ -194,7 +196,7 @@ endif()
 if(CUI_BUILD_NT31_AGENT AND CUI_TARGET_PLATFORM STREQUAL "NT31")
     add_executable(nt31_agent tools/nt31_guest_agent/nt31_agent.c)
     target_link_libraries(nt31_agent PRIVATE cui_nt31_runtime cui_strict_c99)
-    target_compile_definitions(nt31_agent PRIVATE _WIN32_WINNT=0x0301 WINVER=0x0301)
+    target_compile_definitions(nt31_agent PRIVATE _WIN32_WINNT=0x0400 WINVER=0x0400)
     target_link_options(nt31_agent PRIVATE
         -nostdlib
         -Wl,--subsystem,console:3.10

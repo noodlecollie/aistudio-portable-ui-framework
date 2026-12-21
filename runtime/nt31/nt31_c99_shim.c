@@ -183,25 +183,27 @@ strtof (const char *nptr, char **endptr)
  * than 4 KB of stack space (e.g., stack-allocated Cui structs).
  * Input: EAX = byte count to probe. Preserves all registers.
  */
-__asm__(".globl ___chkstk_ms\n"
-        "___chkstk_ms:\n"
-        "  pushl %ecx\n"
-        "  pushl %eax\n"
-        "  cmpl  $0x1000, %eax\n"
-        "  leal  12(%esp), %ecx\n"
-        "  jb    2f\n"
-        "1:\n"
-        "  subl  $0x1000, %ecx\n"
-        "  orl   $0x0, (%ecx)\n"
-        "  subl  $0x1000, %eax\n"
-        "  cmpl  $0x1000, %eax\n"
-        "  ja    1b\n"
-        "2:\n"
-        "  subl  %eax, %ecx\n"
-        "  orl   $0x0, (%ecx)\n"
-        "  popl  %eax\n"
-        "  popl  %ecx\n"
-        "  ret\n");
+/* clang-format off */
+__asm__ (".globl ___chkstk_ms\n"
+         "___chkstk_ms:\n"
+         "  pushl %ecx\n"
+         "  pushl %eax\n"
+         "  cmpl  $0x1000, %eax\n"
+         "  leal  12(%esp), %ecx\n"
+         "  jb    2f\n"
+         "1:\n"
+         "  subl  $0x1000, %ecx\n"
+         "  orl   $0x0, (%ecx)\n"
+         "  subl  $0x1000, %eax\n"
+         "  cmpl  $0x1000, %eax\n"
+         "  ja    1b\n"
+         "2:\n"
+         "  subl  %eax, %ecx\n"
+         "  orl   $0x0, (%ecx)\n"
+         "  popl  %eax\n"
+         "  popl  %ecx\n"
+         "  ret\n");
+/* clang-format on */
 
 static void
 udivmod64 (uint64_t num, uint64_t den, uint64_t *q_out, uint64_t *r_out)

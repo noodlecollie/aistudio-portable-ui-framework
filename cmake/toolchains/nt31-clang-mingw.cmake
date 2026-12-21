@@ -39,9 +39,12 @@ if(NOT DEFINED CUI_MINGW_SYSROOT OR CUI_MINGW_SYSROOT STREQUAL "")
     endforeach()
 endif()
 
-# Enforce 486-compatible instruction generation (no CMOV/SSE instructions)
-# and strict NT 3.1 header visibility.
-set(_nt31_flags "--target=i686-w64-mingw32 -march=i486 -mtune=i486 -mno-sse -mno-mmx -D_WIN32_WINNT=0x0301 -DWINVER=0x0301 -D__USE_MINGW_ANSI_STDIO=0")
+# Enforce 486-compatible instruction generation (no CMOV/SSE instructions).
+# Use _WIN32_WINNT/WINVER=0x0400 because Ubuntu 24.04 mingw-w64-i686-dev
+# declares FindFirstFileEx*/RegQueryMultipleValues* unconditionally while
+# guarding their parameter types behind >= 0x0400; strict stock NT 3.1 RTM/SP3
+# API compatibility and subsystem 3.10 are enforced by tools/audit_nt31_pe.py.
+set(_nt31_flags "--target=i686-w64-mingw32 -march=i486 -mtune=i486 -mno-sse -mno-mmx -D_WIN32_WINNT=0x0400 -DWINVER=0x0400 -D__USE_MINGW_ANSI_STDIO=0")
 set(_nt31_link_flags "--target=i686-w64-mingw32 -fuse-ld=lld")
 
 if(CUI_MINGW_SYSROOT AND EXISTS "${CUI_MINGW_SYSROOT}")
