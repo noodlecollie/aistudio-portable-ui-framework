@@ -16,29 +16,29 @@
 #include <limits.h>
 
 /* Imported from stock NT 3.1 crtdll.dll */
-extern int _vsnprintf (char *buf, size_t count, const char *fmt, va_list ap);
-extern double strtod (const char *nptr, char **endptr);
+extern int _vsnprintf(char *buf, size_t count, const char *fmt, va_list ap);
+extern double strtod(const char *nptr, char **endptr);
 
 /* =========================================================================
  * C99 vsnprintf / snprintf with guaranteed NUL-termination
  * ========================================================================= */
 
 int
-vsnprintf (char *buf, size_t size, const char *fmt, va_list ap)
+vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 {
   int written;
-  if (!fmt)
+  if(!fmt)
     {
       return -1;
     }
-  if (!buf || size == 0)
+  if(!buf || size == 0)
     {
       char scratch[1024];
-      written = _vsnprintf (scratch, sizeof (scratch) - 1u, fmt, ap);
-      return (written < 0) ? (int)(sizeof (scratch) - 1u) : written;
+      written = _vsnprintf(scratch, sizeof(scratch) - 1u, fmt, ap);
+      return (written < 0) ? (int)(sizeof(scratch) - 1u) : written;
     }
-  written = _vsnprintf (buf, size - 1u, fmt, ap);
-  if (written < 0)
+  written = _vsnprintf(buf, size - 1u, fmt, ap);
+  if(written < 0)
     {
       buf[size - 1u] = '\0';
       return (int)(size - 1u);
@@ -48,13 +48,13 @@ vsnprintf (char *buf, size_t size, const char *fmt, va_list ap)
 }
 
 int
-snprintf (char *buf, size_t size, const char *fmt, ...)
+snprintf(char *buf, size_t size, const char *fmt, ...)
 {
   va_list ap;
   int res;
-  va_start (ap, fmt);
-  res = vsnprintf (buf, size, fmt, ap);
-  va_end (ap);
+  va_start(ap, fmt);
+  res = vsnprintf(buf, size, fmt, ap);
+  va_end(ap);
   return res;
 }
 
@@ -63,60 +63,60 @@ snprintf (char *buf, size_t size, const char *fmt, ...)
  * ========================================================================= */
 
 static int
-nt31_isspace (int c)
+nt31_isspace(int c)
 {
   return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\v'
          || c == '\f';
 }
 
 static int
-nt31_digit_val (int c)
+nt31_digit_val(int c)
 {
-  if (c >= '0' && c <= '9')
+  if(c >= '0' && c <= '9')
     return c - '0';
-  if (c >= 'a' && c <= 'z')
+  if(c >= 'a' && c <= 'z')
     return (c - 'a') + 10;
-  if (c >= 'A' && c <= 'Z')
+  if(c >= 'A' && c <= 'Z')
     return (c - 'A') + 10;
   return -1;
 }
 
 unsigned long long
-strtoull (const char *nptr, char **endptr, int base)
+strtoull(const char *nptr, char **endptr, int base)
 {
   const char *p = nptr;
   int neg = 0;
   unsigned long long acc = 0;
   int any = 0;
 
-  while (nt31_isspace ((unsigned char)*p))
+  while(nt31_isspace((unsigned char)*p))
     {
       ++p;
     }
-  if (*p == '-')
+  if(*p == '-')
     {
       neg = 1;
       ++p;
     }
-  else if (*p == '+')
+  else if(*p == '+')
     {
       ++p;
     }
 
-  if ((base == 0 || base == 16) && p[0] == '0' && (p[1] == 'x' || p[1] == 'X'))
+  if((base == 0 || base == 16) && p[0] == '0' && (p[1] == 'x' || p[1] == 'X'))
     {
       p += 2;
       base = 16;
     }
-  else if (base == 0)
+  else if(base == 0)
     {
       base = (*p == '0') ? 8 : 10;
     }
 
-  while (*p != '\0')
+  while(*p != '\0')
     {
-      int d = nt31_digit_val ((unsigned char)*p);
-      if (d < 0 || d >= base)
+      int d = nt31_digit_val((unsigned char)*p);
+      if(d < 0 || d >= base)
         {
           break;
         }
@@ -125,7 +125,7 @@ strtoull (const char *nptr, char **endptr, int base)
       ++p;
     }
 
-  if (endptr)
+  if(endptr)
     {
       *endptr = (char *)(any ? p : nptr);
     }
@@ -133,33 +133,33 @@ strtoull (const char *nptr, char **endptr, int base)
 }
 
 long long
-strtoll (const char *nptr, char **endptr, int base)
+strtoll(const char *nptr, char **endptr, int base)
 {
   const char *p = nptr;
   int neg = 0;
   unsigned long long uval;
   char *end = NULL;
 
-  while (nt31_isspace ((unsigned char)*p))
+  while(nt31_isspace((unsigned char)*p))
     {
       ++p;
     }
-  if (*p == '-')
+  if(*p == '-')
     {
       neg = 1;
       ++p;
     }
-  else if (*p == '+')
+  else if(*p == '+')
     {
       ++p;
     }
 
-  uval = strtoull (p, &end, base);
-  if (endptr)
+  uval = strtoull(p, &end, base);
+  if(endptr)
     {
       *endptr = (end == p) ? (char *)nptr : end;
     }
-  if (neg)
+  if(neg)
     {
       return -(long long)uval;
     }
@@ -167,9 +167,9 @@ strtoll (const char *nptr, char **endptr, int base)
 }
 
 float
-strtof (const char *nptr, char **endptr)
+strtof(const char *nptr, char **endptr)
 {
-  return (float)strtod (nptr, endptr);
+  return (float)strtod(nptr, endptr);
 }
 
 /* =========================================================================
@@ -237,67 +237,67 @@ __asm__ (".globl __alloca\n"
 /* clang-format on */
 
 static void
-udivmod64 (uint64_t num, uint64_t den, uint64_t *q_out, uint64_t *r_out)
+udivmod64(uint64_t num, uint64_t den, uint64_t *q_out, uint64_t *r_out)
 {
   uint64_t q = 0;
   uint64_t r = 0;
   int i;
-  if (den == 0)
+  if(den == 0)
     {
-      if (q_out)
+      if(q_out)
         *q_out = 0;
-      if (r_out)
+      if(r_out)
         *r_out = 0;
       return;
     }
-  for (i = 63; i >= 0; --i)
+  for(i = 63; i >= 0; --i)
     {
       r = (r << 1) | ((num >> i) & 1ULL);
-      if (r >= den)
+      if(r >= den)
         {
           r -= den;
           q |= (1ULL << i);
         }
     }
-  if (q_out)
+  if(q_out)
     *q_out = q;
-  if (r_out)
+  if(r_out)
     *r_out = r;
 }
 
 uint64_t
-__udivdi3 (uint64_t a, uint64_t b)
+__udivdi3(uint64_t a, uint64_t b)
 {
   uint64_t q = 0;
-  udivmod64 (a, b, &q, NULL);
+  udivmod64(a, b, &q, NULL);
   return q;
 }
 
 uint64_t
-__umoddi3 (uint64_t a, uint64_t b)
+__umoddi3(uint64_t a, uint64_t b)
 {
   uint64_t r = 0;
-  udivmod64 (a, b, NULL, &r);
+  udivmod64(a, b, NULL, &r);
   return r;
 }
 
 int64_t
-__divdi3 (int64_t a, int64_t b)
+__divdi3(int64_t a, int64_t b)
 {
   int neg = ((a < 0) ^ (b < 0));
   uint64_t ua = (a < 0) ? (0ULL - (uint64_t)a) : (uint64_t)a;
   uint64_t ub = (b < 0) ? (0ULL - (uint64_t)b) : (uint64_t)b;
-  uint64_t q = __udivdi3 (ua, ub);
+  uint64_t q = __udivdi3(ua, ub);
   return neg ? -(int64_t)q : (int64_t)q;
 }
 
 int64_t
-__moddi3 (int64_t a, int64_t b)
+__moddi3(int64_t a, int64_t b)
 {
   int neg = (a < 0);
   uint64_t ua = (a < 0) ? (0ULL - (uint64_t)a) : (uint64_t)a;
   uint64_t ub = (b < 0) ? (0ULL - (uint64_t)b) : (uint64_t)b;
-  uint64_t r = __umoddi3 (ua, ub);
+  uint64_t r = __umoddi3(ua, ub);
   return neg ? -(int64_t)r : (int64_t)r;
 }
 
@@ -306,7 +306,7 @@ __moddi3 (int64_t a, int64_t b)
  * when targeting i686-w64-mingw32. Provide a no-op stub under -nostdlib.
  */
 void
-__main (void)
+__main(void)
 {
 }
 
@@ -316,36 +316,36 @@ __main (void)
  * Forward them to our crtdll-backed C99 vsnprintf implementation.
  */
 int
-__ms_vsnprintf (char *buf, size_t size, const char *fmt, va_list ap)
+__ms_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 {
-  return vsnprintf (buf, size, fmt, ap);
+  return vsnprintf(buf, size, fmt, ap);
 }
 
 int
-__ms_snprintf (char *buf, size_t size, const char *fmt, ...)
+__ms_snprintf(char *buf, size_t size, const char *fmt, ...)
 {
   va_list ap;
   int res;
-  va_start (ap, fmt);
-  res = vsnprintf (buf, size, fmt, ap);
-  va_end (ap);
+  va_start(ap, fmt);
+  res = vsnprintf(buf, size, fmt, ap);
+  va_end(ap);
   return res;
 }
 
 int
-__mingw_vsnprintf (char *buf, size_t size, const char *fmt, va_list ap)
+__mingw_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 {
-  return vsnprintf (buf, size, fmt, ap);
+  return vsnprintf(buf, size, fmt, ap);
 }
 
 int
-__mingw_snprintf (char *buf, size_t size, const char *fmt, ...)
+__mingw_snprintf(char *buf, size_t size, const char *fmt, ...)
 {
   va_list ap;
   int res;
-  va_start (ap, fmt);
-  res = vsnprintf (buf, size, fmt, ap);
-  va_end (ap);
+  va_start(ap, fmt);
+  res = vsnprintf(buf, size, fmt, ap);
+  va_end(ap);
   return res;
 }
 

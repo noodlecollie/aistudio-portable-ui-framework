@@ -22,28 +22,28 @@ static size_t s_live_bytes = 0;
 static size_t s_live_handles = 0;
 
 void
-cui_alloc_reset_for_init (void)
+cui_alloc_reset_for_init(void)
 {
   /* Counters are expected to be zero across clean init/shutdown cycles. */
 }
 
 void *
-cui_alloc (size_t size)
+cui_alloc(size_t size)
 {
   cui_alloc_header *hdr;
   size_t total;
 
-  if (size == 0)
+  if(size == 0)
     {
       size = 1;
     }
-  if (size > ((size_t)-1) - sizeof (cui_alloc_header))
+  if(size > ((size_t)-1) - sizeof(cui_alloc_header))
     {
       return NULL;
     }
-  total = sizeof (cui_alloc_header) + size;
-  hdr = (cui_alloc_header *)malloc (total);
-  if (!hdr)
+  total = sizeof(cui_alloc_header) + size;
+  hdr = (cui_alloc_header *)malloc(total);
+  if(!hdr)
     {
       return NULL;
     }
@@ -56,58 +56,58 @@ cui_alloc (size_t size)
 }
 
 void *
-cui_calloc (size_t count, size_t size)
+cui_calloc(size_t count, size_t size)
 {
   size_t total;
   void *ptr;
 
-  if (count == 0 || size == 0)
+  if(count == 0 || size == 0)
     {
-      return cui_alloc (1);
+      return cui_alloc(1);
     }
-  if (count > ((size_t)-1) / size)
+  if(count > ((size_t)-1) / size)
     {
       return NULL;
     }
   total = count * size;
-  ptr = cui_alloc (total);
-  if (ptr)
+  ptr = cui_alloc(total);
+  if(ptr)
     {
-      memset (ptr, 0, total);
+      memset(ptr, 0, total);
     }
   return ptr;
 }
 
 void *
-cui_realloc (void *ptr, size_t new_size)
+cui_realloc(void *ptr, size_t new_size)
 {
   cui_alloc_header *old_hdr;
   cui_alloc_header *new_hdr;
   size_t old_size;
   size_t total;
 
-  if (!ptr)
+  if(!ptr)
     {
-      return cui_alloc (new_size);
+      return cui_alloc(new_size);
     }
-  if (new_size == 0)
+  if(new_size == 0)
     {
-      cui_free (ptr);
+      cui_free(ptr);
       return NULL;
     }
   old_hdr = ((cui_alloc_header *)ptr) - 1;
-  if (old_hdr->magic != CUI_ALLOC_MAGIC)
+  if(old_hdr->magic != CUI_ALLOC_MAGIC)
     {
       return NULL;
     }
   old_size = old_hdr->size;
-  if (new_size > ((size_t)-1) - sizeof (cui_alloc_header))
+  if(new_size > ((size_t)-1) - sizeof(cui_alloc_header))
     {
       return NULL;
     }
-  total = sizeof (cui_alloc_header) + new_size;
-  new_hdr = (cui_alloc_header *)realloc (old_hdr, total);
-  if (!new_hdr)
+  total = sizeof(cui_alloc_header) + new_size;
+  new_hdr = (cui_alloc_header *)realloc(old_hdr, total);
+  if(!new_hdr)
     {
       return NULL;
     }
@@ -118,25 +118,25 @@ cui_realloc (void *ptr, size_t new_size)
 }
 
 void
-cui_free (void *ptr)
+cui_free(void *ptr)
 {
   cui_alloc_header *hdr;
 
-  if (!ptr)
+  if(!ptr)
     {
       return;
     }
   hdr = ((cui_alloc_header *)ptr) - 1;
-  if (hdr->magic != CUI_ALLOC_MAGIC)
+  if(hdr->magic != CUI_ALLOC_MAGIC)
     {
       return;
     }
   hdr->magic = 0;
-  if (s_live_allocs > 0)
+  if(s_live_allocs > 0)
     {
       s_live_allocs -= 1;
     }
-  if (s_live_bytes >= hdr->size)
+  if(s_live_bytes >= hdr->size)
     {
       s_live_bytes -= hdr->size;
     }
@@ -144,70 +144,70 @@ cui_free (void *ptr)
     {
       s_live_bytes = 0;
     }
-  free (hdr);
+  free(hdr);
 }
 
 char *
-cui_strdup_n (const char *s, size_t len)
+cui_strdup_n(const char *s, size_t len)
 {
   char *copy;
-  if (!s)
+  if(!s)
     {
       s = "";
       len = 0;
     }
-  copy = (char *)cui_alloc (len + 1);
-  if (!copy)
+  copy = (char *)cui_alloc(len + 1);
+  if(!copy)
     {
       return NULL;
     }
-  if (len > 0)
+  if(len > 0)
     {
-      memcpy (copy, s, len);
+      memcpy(copy, s, len);
     }
   copy[len] = '\0';
   return copy;
 }
 
 char *
-cui_strdup (const char *s)
+cui_strdup(const char *s)
 {
-  if (!s)
+  if(!s)
     {
-      return cui_strdup_n ("", 0);
+      return cui_strdup_n("", 0);
     }
-  return cui_strdup_n (s, strlen (s));
+  return cui_strdup_n(s, strlen(s));
 }
 
 void
-cui_handle_track_inc (void)
+cui_handle_track_inc(void)
 {
   s_live_handles += 1;
 }
 
 void
-cui_handle_track_dec (void)
+cui_handle_track_dec(void)
 {
-  if (s_live_handles > 0)
+  if(s_live_handles > 0)
     {
       s_live_handles -= 1;
     }
 }
 
 size_t
-cui_debug_live_allocations (void)
+cui_debug_live_allocations(void)
 {
   return s_live_allocs;
 }
 
 size_t
-cui_debug_live_bytes (void)
+cui_debug_live_bytes(void)
 {
   return s_live_bytes;
 }
 
 size_t
-cui_debug_live_handles (void)
+cui_debug_live_handles(void)
 {
   return s_live_handles;
 }
