@@ -32,7 +32,7 @@ static void apply_font_to_children(cui_window *win)
   {
     cui_widget_header *w = g_cui.widgets[i];
     if(w && w->_priv.created && w->_priv.native_handle
-       && w->_priv.owner_window == win && w->_priv.kind != CUI_WIDGET_IMAGE)
+        && w->_priv.owner_window == win && w->_priv.kind != CUI_WIDGET_IMAGE)
     {
       cui_win32_send_message((HWND)w->_priv.native_handle, WM_SETFONT,
           (WPARAM)font, (LPARAM)TRUE);
@@ -48,7 +48,7 @@ static void show_context_menu_at_client(
   HWND main_hwnd;
 
   if(!win || !win->_priv.context_menu
-     || !win->_priv.context_menu->_priv.native_handle)
+      || !win->_priv.context_menu->_priv.native_handle)
   {
     return;
   }
@@ -59,7 +59,7 @@ static void show_context_menu_at_client(
   pt.y = y;
   ClientToScreen(source_hwnd, &pt);
   TrackPopupMenu(hpopup, TPM_LEFTALIGN | TPM_TOPALIGN | TPM_RIGHTBUTTON, pt.x,
-                 pt.y, 0, main_hwnd, NULL);
+      pt.y, 0, main_hwnd, NULL);
 }
 
 /* =========================================================================
@@ -84,7 +84,7 @@ static cui_result rebuild_image_bitmap(cui_image *img)
 
   destroy_image_bitmap(img);
   if(!img || !img->_priv.bgr24_bottom_up || img->_priv.width == 0
-     || img->_priv.height == 0)
+      || img->_priv.height == 0)
   {
     return CUI_OK;
   }
@@ -140,13 +140,13 @@ static LRESULT CALLBACK cui_image_wnd_proc(
       }
 
       if(img->_priv.native_bitmap && img->_priv.width > 0
-         && img->_priv.height > 0)
+          && img->_priv.height > 0)
       {
         HDC mem_dc = CreateCompatibleDC(hdc);
         if(mem_dc)
         {
-          HGDIOBJ old_obj = SelectObject(
-              mem_dc, (HBITMAP)img->_priv.native_bitmap);
+          HGDIOBJ old_obj
+              = SelectObject(mem_dc, (HBITMAP)img->_priv.native_bitmap);
           BitBlt(hdc, 0, 0, (int)img->_priv.width, (int)img->_priv.height,
               mem_dc, 0, 0, SRCCOPY);
           SelectObject(mem_dc, old_obj);
@@ -245,8 +245,7 @@ static LRESULT CALLBACK cui_main_wnd_proc(
         if(w->_priv.kind == CUI_WIDGET_TEXT_AREA && code == EN_CHANGE)
         {
           char *raw_utf8 = NULL;
-          if(cui_win32_get_window_text_utf8(ctrl_hwnd, &raw_utf8)
-             == CUI_OK)
+          if(cui_win32_get_window_text_utf8(ctrl_hwnd, &raw_utf8) == CUI_OK)
           {
             cui_core_dispatch_text_area_changed((cui_text_area *)w, raw_utf8);
             cui_free(raw_utf8);
@@ -296,13 +295,12 @@ static cui_result win32_init(void)
   if(!s_classes_registered)
   {
     if(!cui_win32_register_class(s_hinst, CUI_WND_CLASS_MAIN,
-                                 cui_main_wnd_proc,
-                                 (HBRUSH)(COLOR_BTNFACE + 1)))
+           cui_main_wnd_proc, (HBRUSH)(COLOR_BTNFACE + 1)))
     {
       return CUI_ERR_PLATFORM;
     }
-    if(!cui_win32_register_class(s_hinst, CUI_WND_CLASS_IMAGE,
-                                 cui_image_wnd_proc, NULL))
+    if(!cui_win32_register_class(
+           s_hinst, CUI_WND_CLASS_IMAGE, cui_image_wnd_proc, NULL))
     {
       cui_win32_unregister_class(s_hinst, CUI_WND_CLASS_MAIN);
       return CUI_ERR_PLATFORM;
@@ -339,8 +337,7 @@ static cui_result win32_window_create(cui_window *win)
   rc.bottom = client_h > 0 ? client_h : 240;
   AdjustWindowRect(&rc, style, win->_priv.menu_bar != NULL ? TRUE : FALSE);
 
-  hwnd = cui_win32_create_window(
-      0, CUI_WND_CLASS_MAIN,
+  hwnd = cui_win32_create_window(0, CUI_WND_CLASS_MAIN,
       win->_priv.title_copy ? win->_priv.title_copy : "", style, CW_USEDEFAULT,
       CW_USEDEFAULT, rc.right - rc.left, rc.bottom - rc.top, NULL, NULL,
       s_hinst, win);
@@ -457,12 +454,12 @@ static cui_result win32_window_set_menu_bar(
     cui_window *win, cui_menu *menu_bar)
 {
   if(!win || !win->_priv.native_handle || !menu_bar
-     || !menu_bar->_priv.native_handle)
+      || !menu_bar->_priv.native_handle)
   {
     return CUI_ERR_INVALID_ARG;
   }
-  if(!SetMenu((HWND)win->_priv.native_handle,
-              (HMENU)menu_bar->_priv.native_handle))
+  if(!SetMenu(
+         (HWND)win->_priv.native_handle, (HMENU)menu_bar->_priv.native_handle))
   {
     return CUI_ERR_PLATFORM;
   }
@@ -574,9 +571,8 @@ static cui_result win32_widget_create(
   case CUI_WIDGET_TEXT_AREA:
   {
     cui_text_area *ta = (cui_text_area *)widget;
-    DWORD style = WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL
-                  | WS_TABSTOP | ES_LEFT | ES_MULTILINE | ES_AUTOVSCROLL
-                  | ES_WANTRETURN;
+    DWORD style = WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | WS_TABSTOP
+                  | ES_LEFT | ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN;
     char *crlf = NULL;
     const char *txt = cui_text_area_get_text(ta);
     if(!ta->_priv.text_copy)
@@ -597,8 +593,8 @@ static cui_result win32_widget_create(
     {
       return CUI_ERR_OUT_OF_MEMORY;
     }
-    hwnd = cui_win32_create_window(0, "EDIT", crlf, style, 0, 0, 10, 10,
-        parent, id_menu, s_hinst, NULL);
+    hwnd = cui_win32_create_window(
+        0, "EDIT", crlf, style, 0, 0, 10, 10, parent, id_menu, s_hinst, NULL);
     cui_free(crlf);
     if(hwnd)
     {
@@ -612,8 +608,7 @@ static cui_result win32_widget_create(
   {
     cui_image *img = (cui_image *)widget;
     hwnd = cui_win32_create_window(0, CUI_WND_CLASS_IMAGE, "",
-                                   WS_CHILD | WS_VISIBLE, 0, 0, 10, 10,
-                                   parent, id_menu, s_hinst, NULL);
+        WS_CHILD | WS_VISIBLE, 0, 0, 10, 10, parent, id_menu, s_hinst, NULL);
     if(hwnd)
     {
       cui_win32_set_user_ptr(hwnd, img);
@@ -673,8 +668,8 @@ static cui_result win32_widget_set_rect(
     return CUI_OK;
   }
   MoveWindow((HWND)widget->_priv.native_handle, rect.x, rect.y,
-             rect.width > 0 ? rect.width : 0,
-             rect.height > 0 ? rect.height : 0, TRUE);
+      rect.width > 0 ? rect.width : 0, rect.height > 0 ? rect.height : 0,
+      TRUE);
   return CUI_OK;
 }
 
@@ -696,7 +691,7 @@ static cui_result win32_label_set_text(cui_label *label, const char *utf8_text)
     return CUI_OK;
   }
   return cui_win32_set_window_text(
-      (HWND)label->base._priv.native_handle, utf8_text)
+             (HWND)label->base._priv.native_handle, utf8_text)
              ? CUI_OK
              : CUI_ERR_PLATFORM;
 }
@@ -709,7 +704,7 @@ static cui_result win32_button_set_text(
     return CUI_OK;
   }
   return cui_win32_set_window_text(
-      (HWND)button->base._priv.native_handle, utf8_text)
+             (HWND)button->base._priv.native_handle, utf8_text)
              ? CUI_OK
              : CUI_ERR_PLATFORM;
 }
@@ -740,7 +735,7 @@ static cui_result win32_text_area_set_read_only(
     return CUI_OK;
   }
   cui_win32_send_message((HWND)ta->base._priv.native_handle, EM_SETREADONLY,
-                         (WPARAM)(read_only ? TRUE : FALSE), 0);
+      (WPARAM)(read_only ? TRUE : FALSE), 0);
   return CUI_OK;
 }
 
@@ -800,8 +795,7 @@ static cui_result win32_menu_create(cui_menu *menu, bool is_popup)
       id_or_sub = (UINT_PTR)(HMENU)it->submenu->_priv.native_handle;
     }
     if(!cui_win32_append_menu(hmenu, flags, id_or_sub,
-                              it->_priv.text_copy ? it->_priv.text_copy
-                                                  : ""))
+           it->_priv.text_copy ? it->_priv.text_copy : ""))
     {
       DestroyMenu(hmenu);
       cui_handle_track_dec();
@@ -831,7 +825,7 @@ static void win32_menu_destroy(cui_menu *menu)
     {
       cui_menu_item *it = menu->_priv.items[i];
       if(it && it->kind == CUI_MENU_ITEM_SUBMENU && it->submenu
-         && it->submenu->_priv.native_handle)
+          && it->submenu->_priv.native_handle)
       {
         it->submenu->_priv.native_handle = NULL;
         it->submenu->_priv.created = false;
@@ -848,7 +842,7 @@ static cui_result win32_menu_sync_item(cui_menu_item *item)
 {
   HMENU hmenu;
   if(!item || !item->_priv.parent_menu
-     || !item->_priv.parent_menu->_priv.native_handle)
+      || !item->_priv.parent_menu->_priv.native_handle)
   {
     return CUI_OK;
   }
@@ -856,43 +850,26 @@ static cui_result win32_menu_sync_item(cui_menu_item *item)
   if(item->kind == CUI_MENU_ITEM_CHECKABLE)
   {
     CheckMenuItem(hmenu, item->_priv.command_id,
-                  MF_BYCOMMAND
-                      | (item->checked ? MF_CHECKED : MF_UNCHECKED));
+        MF_BYCOMMAND | (item->checked ? MF_CHECKED : MF_UNCHECKED));
   }
   EnableMenuItem(hmenu, item->_priv.command_id,
-                 MF_BYCOMMAND | (item->enabled ? MF_ENABLED : MF_GRAYED));
+      MF_BYCOMMAND | (item->enabled ? MF_ENABLED : MF_GRAYED));
   return CUI_OK;
 }
 
-static const cui_platform_backend s_win32_backend
-    = { "win32",
+static const cui_platform_backend s_win32_backend = { "win32",
 #if CUI_WIN32_ANSI_MODE
-        CUI_CAP_ANSI_ONLY | CUI_CAP_CONTEXT_MENU,
+  CUI_CAP_ANSI_ONLY | CUI_CAP_CONTEXT_MENU,
 #else
-        CUI_CAP_UNICODE_NATIVE | CUI_CAP_CONTEXT_MENU | CUI_CAP_32BIT_COORDS,
+  CUI_CAP_UNICODE_NATIVE | CUI_CAP_CONTEXT_MENU | CUI_CAP_32BIT_COORDS,
 #endif
-        win32_init,
-        win32_shutdown,
-        win32_window_create,
-        win32_window_destroy,
-        win32_window_set_title,
-        win32_window_apply_scale,
-        win32_window_set_menu_bar,
-        win32_run_loop,
-        win32_quit_loop,
-        win32_poll_events,
-        win32_widget_create,
-        win32_widget_destroy,
-        win32_widget_set_rect,
-        win32_widget_set_enabled,
-        win32_label_set_text,
-        win32_button_set_text,
-        win32_text_area_set_text,
-        win32_text_area_set_read_only,
-        win32_image_refresh,
-        win32_menu_create,
-        win32_menu_destroy,
-        win32_menu_sync_item };
+  win32_init, win32_shutdown, win32_window_create, win32_window_destroy,
+  win32_window_set_title, win32_window_apply_scale, win32_window_set_menu_bar,
+  win32_run_loop, win32_quit_loop, win32_poll_events, win32_widget_create,
+  win32_widget_destroy, win32_widget_set_rect, win32_widget_set_enabled,
+  win32_label_set_text, win32_button_set_text, win32_text_area_set_text,
+  win32_text_area_set_read_only, win32_image_refresh, win32_menu_create,
+  win32_menu_destroy, win32_menu_sync_item };
 
 const cui_platform_backend *cui_get_platform_backend(void)
 {

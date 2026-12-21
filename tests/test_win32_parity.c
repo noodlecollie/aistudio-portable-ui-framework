@@ -56,8 +56,8 @@ static size_t make_1x1_png_rgba(uint8_t out[128])
 {
   static const uint8_t sig[8] = { 137, 80, 78, 71, 13, 10, 26, 10 };
   uint8_t ihdr[13] = { 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0 };
-  uint8_t idat[16] = { 0x78, 0x01, 0x01, 5,   0, 0xFA, 0xFF, 0,
-                       255,  128,  0,    128, 0, 0,    0,    0 };
+  uint8_t idat[16] = { 0x78, 0x01, 0x01, 5, 0, 0xFA, 0xFF, 0, 255, 128, 0, 128,
+    0, 0, 0, 0 };
   size_t p = 0;
 
   memcpy(out, sig, 8);

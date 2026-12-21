@@ -235,9 +235,8 @@ HFONT cui_win32_create_ui_font(float scale)
   }
   /* MS Sans Serif is available on Windows NT 3.1 through Windows 11. */
   return CreateFontA(-px_height, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
-                     DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-                     DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS,
-                     "MS Sans Serif");
+      DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+      DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, "MS Sans Serif");
 }
 
 LRESULT cui_win32_def_window_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)

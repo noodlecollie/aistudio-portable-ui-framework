@@ -244,7 +244,7 @@ int main(int argc, char **argv)
   addr.sin_port = htons(AGENT_PORT);
 
   if(bind(server, (struct sockaddr *)&addr, sizeof(addr)) != 0
-     || listen(server, 4) != 0)
+      || listen(server, 4) != 0)
   {
     printf("bind/listen failed\n");
     closesocket(server);
@@ -252,8 +252,8 @@ int main(int argc, char **argv)
     return 1;
   }
 
-  printf("Cui NT 3.1 guest test agent listening on TCP port %d...\n",
-      AGENT_PORT);
+  printf(
+      "Cui NT 3.1 guest test agent listening on TCP port %d...\n", AGENT_PORT);
   fflush(stdout);
 
   for(;;)

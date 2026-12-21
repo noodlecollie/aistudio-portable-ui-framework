@@ -30,8 +30,8 @@ static void on_apply_clicked(cui_button *btn, void *ud)
   (void)btn;
   app->click_count++;
   snprintf(msg, sizeof(msg), "Cui %s | Clicks: %d | Text bytes: %u",
-           CUI_VERSION_STRING, app->click_count,
-           (unsigned)strlen(cui_text_area_get_text(&app->notes)));
+      CUI_VERSION_STRING, app->click_count,
+      (unsigned)strlen(cui_text_area_get_text(&app->notes)));
   (void)cui_label_set_text(&app->status_label, msg);
 }
 
@@ -48,8 +48,8 @@ static void on_toggle_scale(cui_menu_item *item, void *ud)
   demo_app *app = (demo_app *)ud;
   bool large = cui_menu_item_is_checked(item);
   (void)cui_set_scale(large ? 1.5f : 1.0f);
-  (void)cui_label_set_text(&app->status_label,
-                           large ? "UI Scale: 1.5x" : "UI Scale: 1.0x");
+  (void)cui_label_set_text(
+      &app->status_label, large ? "UI Scale: 1.5x" : "UI Scale: 1.0x");
 }
 
 static void on_menu_reset(cui_menu_item *item, void *ud)
@@ -57,8 +57,8 @@ static void on_menu_reset(cui_menu_item *item, void *ud)
   demo_app *app = (demo_app *)ud;
   (void)item;
   (void)cui_text_area_set_text(&app->notes,
-                               "Welcome to Cui!\n"
-                               "Right-click anywhere for the context menu.");
+      "Welcome to Cui!\n"
+      "Right-click anywhere for the context menu.");
 }
 
 static void on_menu_exit(cui_menu_item *item, void *ud)
@@ -188,10 +188,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
   form.field_col = cui_track_weight(1.0f);
 
   cui_label_init(&lbl_notes, "Notes:");
-  cui_text_area_init(
-      &app.notes, "Welcome to Cui!\n"
-                  "This same C99 code runs on Windows NT 3.1 and Windows 11.\n"
-                  "Right-click to open the context menu.");
+  cui_text_area_init(&app.notes,
+      "Welcome to Cui!\n"
+      "This same C99 code runs on Windows NT 3.1 and Windows 11.\n"
+      "Right-click to open the context menu.");
 
   cui_label_init(&lbl_badge, "PNG Badge:");
   cui_image_init(&badge, cui_rgb(192, 192, 192));
@@ -220,8 +220,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
   cui_menu_item_init_action(&mi_reset, "Reset Notes", on_menu_reset, &app);
   cui_menu_item_init_separator(&mi_sep);
   cui_menu_item_init_action(&mi_exit, "Exit", on_menu_exit, &app);
-  cui_menu_item_init_checkable(&app.item_large_scale, "1.5x UI Scale", false,
-      on_toggle_scale, &app);
+  cui_menu_item_init_checkable(
+      &app.item_large_scale, "1.5x UI Scale", false, on_toggle_scale, &app);
 
   cui_menu_item_init_submenu(&mi_file, "File", &file_menu);
   cui_menu_item_init_submenu(&mi_view, "View", &view_menu);

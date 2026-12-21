@@ -107,7 +107,7 @@ static int test_full_widget_menu_layout_and_zero_leaks(void)
   cui_button_init(&btn_save, "Save", on_btn_click, &ctx);
 
   CUI_CHECK_EQ(cui_form_add_row(&form, CUI_WIDGET(&lbl_name),
-      CUI_WIDGET(&notes), cui_track_weight(1.0f)),
+                   CUI_WIDGET(&notes), cui_track_weight(1.0f)),
       CUI_OK);
   CUI_CHECK_EQ(cui_grid_add(&root_grid, CUI_WIDGET(&form), 0, 0), CUI_OK);
   CUI_CHECK_EQ(cui_grid_add(&root_grid, CUI_WIDGET(&btn_save), 1, 0), CUI_OK);
@@ -119,8 +119,8 @@ static int test_full_widget_menu_layout_and_zero_leaks(void)
 
   cui_menu_item_init_action(&mi_open, "Open", on_menu_action, &ctx);
   cui_menu_item_init_separator(&mi_sep);
-  cui_menu_item_init_checkable(&mi_wrap, "Word Wrap", true, on_menu_check,
-      &ctx);
+  cui_menu_item_init_checkable(
+      &mi_wrap, "Word Wrap", true, on_menu_check, &ctx);
   cui_menu_item_init_submenu(&mi_file_sub, "File", &file_menu);
   cui_menu_item_init_action(&mi_ctx_copy, "Copy", on_menu_action, &ctx);
 

@@ -241,31 +241,15 @@ static cui_result mock_menu_sync_item(cui_menu_item *item)
   return CUI_OK;
 }
 
-static const cui_platform_backend s_mock_backend
-    = { "mock",
-        CUI_CAP_UNICODE_NATIVE | CUI_CAP_CONTEXT_MENU | CUI_CAP_32BIT_COORDS,
-        mock_init,
-        mock_shutdown,
-        mock_window_create,
-        mock_window_destroy,
-        mock_window_set_title,
-        mock_window_apply_scale,
-        mock_window_set_menu_bar,
-        mock_run_loop,
-        mock_quit_loop,
-        mock_poll_events,
-        mock_widget_create,
-        mock_widget_destroy,
-        mock_widget_set_rect,
-        mock_widget_set_enabled,
-        mock_label_set_text,
-        mock_button_set_text,
-        mock_text_area_set_text,
-        mock_text_area_set_read_only,
-        mock_image_refresh,
-        mock_menu_create,
-        mock_menu_destroy,
-        mock_menu_sync_item };
+static const cui_platform_backend s_mock_backend = { "mock",
+  CUI_CAP_UNICODE_NATIVE | CUI_CAP_CONTEXT_MENU | CUI_CAP_32BIT_COORDS,
+  mock_init, mock_shutdown, mock_window_create, mock_window_destroy,
+  mock_window_set_title, mock_window_apply_scale, mock_window_set_menu_bar,
+  mock_run_loop, mock_quit_loop, mock_poll_events, mock_widget_create,
+  mock_widget_destroy, mock_widget_set_rect, mock_widget_set_enabled,
+  mock_label_set_text, mock_button_set_text, mock_text_area_set_text,
+  mock_text_area_set_read_only, mock_image_refresh, mock_menu_create,
+  mock_menu_destroy, mock_menu_sync_item };
 
 const cui_platform_backend *cui_get_platform_backend(void)
 {

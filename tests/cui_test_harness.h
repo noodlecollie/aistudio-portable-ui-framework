@@ -20,7 +20,7 @@ static int g_cui_tests_failed = 0;
       printf("  [FAIL] %s:%d: %s\n", __FILE__, __LINE__, #cond);              \
       return 1;                                                               \
     }                                                                         \
-  } while(0)                                                                  \
+  } while(0)
 
 #define CUI_CHECK_EQ(a, b)                                                    \
   do                                                                          \
@@ -33,7 +33,7 @@ static int g_cui_tests_failed = 0;
           #a, _va, #b, _vb);                                                  \
       return 1;                                                               \
     }                                                                         \
-  } while(0)                                                                  \
+  } while(0)
 
 #define CUI_CHECK_STR_EQ(a, b)                                                \
   do                                                                          \
@@ -46,7 +46,7 @@ static int g_cui_tests_failed = 0;
           _sa ? _sa : "(null)", _sb ? _sb : "(null)");                        \
       return 1;                                                               \
     }                                                                         \
-  } while(0)                                                                  \
+  } while(0)
 
 #define CUI_RUN_TEST(fn)                                                      \
   do                                                                          \
@@ -63,7 +63,7 @@ static int g_cui_tests_failed = 0;
     {                                                                         \
       printf("  [OK]\n");                                                     \
     }                                                                         \
-  } while(0)                                                                  \
+  } while(0)
 
 #define CUI_TEST_SUMMARY()                                                    \
   do                                                                          \
@@ -71,6 +71,6 @@ static int g_cui_tests_failed = 0;
     printf("\nSummary: %d/%d tests passed.\n",                                \
         g_cui_tests_run - g_cui_tests_failed, g_cui_tests_run);               \
     return (g_cui_tests_failed == 0) ? 0 : 1;                                 \
-  } while(0)                                                                  \
+  } while(0)
 
 #endif /* CUI_TEST_HARNESS_H */

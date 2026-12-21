@@ -33,7 +33,7 @@ cui_result cui_layout_solve_axis(int32_t origin_px, int32_t total_px,
   int32_t cursor;
 
   if(!tracks || !out_pos || !out_size || count == 0
-     || count > CUI_MAX_LAYOUT_TRACKS)
+      || count > CUI_MAX_LAYOUT_TRACKS)
   {
     return CUI_ERR_INVALID_ARG;
   }
@@ -119,7 +119,7 @@ cui_result cui_grid_init(cui_grid_layout *grid, uint32_t rows, uint32_t cols)
   uint32_t i;
 
   if(!grid || rows == 0 || cols == 0 || rows > CUI_MAX_LAYOUT_TRACKS
-     || cols > CUI_MAX_LAYOUT_TRACKS)
+      || cols > CUI_MAX_LAYOUT_TRACKS)
   {
     return CUI_ERR_INVALID_ARG;
   }
@@ -177,8 +177,8 @@ cui_result cui_grid_add_span(cui_grid_layout *grid, cui_widget_header *widget,
     return CUI_ERR_INVALID_ARG;
   }
   if(row >= grid->_priv.row_count || col >= grid->_priv.col_count
-     || row + row_span > grid->_priv.row_count
-     || col + col_span > grid->_priv.col_count)
+      || row + row_span > grid->_priv.row_count
+      || col + col_span > grid->_priv.col_count)
   {
     return CUI_ERR_INVALID_ARG;
   }

@@ -337,7 +337,7 @@ cui_menu_item *cui_core_find_menu_item_by_id(uint32_t command_id)
   for(i = 0; i < g_cui.menu_item_count; ++i)
   {
     if(g_cui.menu_items[i]
-       && g_cui.menu_items[i]->_priv.command_id == command_id)
+        && g_cui.menu_items[i]->_priv.command_id == command_id)
     {
       return g_cui.menu_items[i];
     }
@@ -358,8 +358,8 @@ void cui_core_dispatch_window_resize(
   win->_priv.client_rect.height = height;
   if(win->_priv.root_layout)
   {
-    (void)cui_layout_apply_tree(win->_priv.root_layout,
-                                win->_priv.client_rect, g_cui.scale);
+    (void)cui_layout_apply_tree(
+        win->_priv.root_layout, win->_priv.client_rect, g_cui.scale);
   }
 }
 
@@ -400,7 +400,7 @@ void cui_core_dispatch_text_area_changed(
     return;
   }
   res = cui_utf8_normalize_lf(raw_utf8 ? raw_utf8 : "",
-                              CUI_TEXT_AREA_MAX_BYTES, &normalized, &norm_len);
+      CUI_TEXT_AREA_MAX_BYTES, &normalized, &norm_len);
   if(res != CUI_OK)
   {
     /* Enforce contract cap if native control exceeded
@@ -420,8 +420,8 @@ void cui_core_dispatch_text_area_changed(
     char *tmp = cui_strdup_n(src, trunc_len);
     if(tmp)
     {
-      (void)cui_utf8_normalize_lf(tmp, CUI_TEXT_AREA_MAX_BYTES,
-                                  &normalized, &norm_len);
+      (void)cui_utf8_normalize_lf(
+          tmp, CUI_TEXT_AREA_MAX_BYTES, &normalized, &norm_len);
       cui_free(tmp);
     }
   }
@@ -552,8 +552,8 @@ cui_result cui_menu_add_item(cui_menu *menu, cui_menu_item *item)
 
   if(item->kind != CUI_MENU_ITEM_SEPARATOR)
   {
-    res = cui_utf8_copy_bounded(item->label ? item->label : "",
-                                CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
+    res = cui_utf8_copy_bounded(
+        item->label ? item->label : "", CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
     if(res != CUI_OK)
     {
       return res;
@@ -583,7 +583,7 @@ cui_result cui_menu_item_set_checked(cui_menu_item *item, bool checked)
   }
   item->checked = checked;
   if(item->_priv.parent_menu && item->_priv.parent_menu->_priv.created
-     && g_cui.backend && g_cui.backend->menu_sync_item)
+      && g_cui.backend && g_cui.backend->menu_sync_item)
   {
     return g_cui.backend->menu_sync_item(item);
   }
@@ -603,7 +603,7 @@ cui_result cui_menu_item_set_enabled(cui_menu_item *item, bool enabled)
   }
   item->enabled = enabled;
   if(item->_priv.parent_menu && item->_priv.parent_menu->_priv.created
-     && g_cui.backend && g_cui.backend->menu_sync_item)
+      && g_cui.backend && g_cui.backend->menu_sync_item)
   {
     return g_cui.backend->menu_sync_item(item);
   }
@@ -690,8 +690,8 @@ cui_result cui_label_set_text(cui_label *label, const char *utf8_text)
   {
     return CUI_ERR_INVALID_ARG;
   }
-  res = cui_utf8_copy_bounded(utf8_text ? utf8_text : "",
-                              CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
+  res = cui_utf8_copy_bounded(
+      utf8_text ? utf8_text : "", CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
   if(res != CUI_OK)
   {
     return res;
@@ -754,8 +754,8 @@ cui_result cui_button_set_text(cui_button *button, const char *utf8_text)
   {
     return CUI_ERR_INVALID_ARG;
   }
-  res = cui_utf8_copy_bounded(utf8_text ? utf8_text : "",
-                              CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
+  res = cui_utf8_copy_bounded(
+      utf8_text ? utf8_text : "", CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
   if(res != CUI_OK)
   {
     return res;
@@ -793,7 +793,7 @@ cui_result cui_button_set_enabled(cui_button *button, bool enabled)
   }
   button->base._priv.enabled = enabled;
   if(button->base._priv.created && g_cui.backend
-     && g_cui.backend->widget_set_enabled)
+      && g_cui.backend->widget_set_enabled)
   {
     return g_cui.backend->widget_set_enabled(&button->base, enabled);
   }
@@ -832,8 +832,8 @@ cui_result cui_text_area_set_text(
   {
     return CUI_ERR_INVALID_ARG;
   }
-  res = cui_utf8_normalize_lf(utf8_text ? utf8_text : "",
-                              CUI_TEXT_AREA_MAX_BYTES, &copy, &len);
+  res = cui_utf8_normalize_lf(
+      utf8_text ? utf8_text : "", CUI_TEXT_AREA_MAX_BYTES, &copy, &len);
   if(res != CUI_OK)
   {
     return res;
@@ -876,7 +876,7 @@ cui_result cui_text_area_set_read_only(
   }
   text_area->read_only = read_only;
   if(text_area->base._priv.created && g_cui.backend
-     && g_cui.backend->text_area_set_read_only)
+      && g_cui.backend->text_area_set_read_only)
   {
     return g_cui.backend->text_area_set_read_only(text_area, read_only);
   }
@@ -1043,7 +1043,7 @@ cui_result cui_window_create(cui_window *window)
   }
 
   res = cui_utf8_copy_bounded(window->title ? window->title : "",
-                              CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
+      CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
   if(res != CUI_OK)
   {
     return res;
@@ -1133,8 +1133,8 @@ cui_result cui_window_set_title(cui_window *window, const char *utf8_title)
   {
     return CUI_ERR_INVALID_ARG;
   }
-  res = cui_utf8_copy_bounded(utf8_title ? utf8_title : "",
-                              CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
+  res = cui_utf8_copy_bounded(
+      utf8_title ? utf8_title : "", CUI_SHORT_TEXT_MAX_BYTES, &copy, NULL);
   if(res != CUI_OK)
   {
     return res;

@@ -48,7 +48,7 @@ static cui_result alloc_dib_from_rgba(const uint8_t *rgba_top_down,
   uint32_t y;
 
   if(width == 0 || height == 0 || width > CUI_IMAGE_MAX_DIMENSION
-     || height > CUI_IMAGE_MAX_DIMENSION)
+      || height > CUI_IMAGE_MAX_DIMENSION)
   {
     return CUI_ERR_LIMIT_EXCEEDED;
   }
@@ -67,8 +67,7 @@ static cui_result alloc_dib_from_rgba(const uint8_t *rgba_top_down,
 
   for(y = 0; y < height; ++y)
   {
-    const uint8_t *src_row
-        = rgba_top_down + ((size_t)y * (size_t)width * 4u);
+    const uint8_t *src_row = rgba_top_down + ((size_t)y * (size_t)width * 4u);
     /* Bottom-up DIB row order */
     uint8_t *dst_row = dib + ((size_t)(height - 1u - y) * stride);
     uint32_t x;
@@ -364,18 +363,15 @@ static bool inflate_huffman_block(cui_bit_reader *br,
     uint8_t **out_buf, size_t *out_len, size_t *out_cap, size_t max_out)
 {
   static const uint16_t len_base[29]
-      = { 3,  4,  5,  6,  7,  8,  9,  10, 11,  13,  15,  17,  19,  23, 27,
-          31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258 };
-  static const uint8_t len_extra[29]
-      = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2,
-          2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0 };
-  static const uint16_t dist_base[30]
-      = { 1,    2,    3,    4,    5,    7,    9,    13,    17,    25,
-          33,   49,   65,   97,   129,  193,  257,  385,   513,   769,
-          1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577 };
-  static const uint8_t dist_extra[30]
-      = { 0, 0, 0, 0, 1, 1, 2, 2,  3,  3,  4,  4,  5,  5,  6,
-          6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13 };
+      = { 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51,
+          59, 67, 83, 99, 115, 131, 163, 195, 227, 258 };
+  static const uint8_t len_extra[29] = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2,
+    2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0 };
+  static const uint16_t dist_base[30] = { 1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33,
+    49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097,
+    6145, 8193, 12289, 16385, 24577 };
+  static const uint8_t dist_extra[30] = { 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4,
+    5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13 };
 
   for(;;)
   {
@@ -386,8 +382,7 @@ static bool inflate_huffman_block(cui_bit_reader *br,
     }
     if(sym < 256)
     {
-      if(!out_append_byte(out_buf, out_len, out_cap, (uint8_t)sym,
-                          max_out))
+      if(!out_append_byte(out_buf, out_len, out_cap, (uint8_t)sym, max_out))
       {
         return false;
       }
@@ -461,7 +456,7 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
   cmf = zdata[0];
   flg = zdata[1];
   if((cmf & 0x0Fu) != 8u
-     || ((((uint32_t)cmf << 8) | (uint32_t)flg) % 31u) != 0u)
+      || ((((uint32_t)cmf << 8) | (uint32_t)flg) % 31u) != 0u)
   {
     return CUI_ERR_CORRUPT_DATA;
   }
@@ -492,7 +487,7 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
       uint32_t i;
       br_align_byte(&br);
       if(!br_read_bits(&br, 16, &block_len)
-         || !br_read_bits(&br, 16, &block_nlen))
+          || !br_read_bits(&br, 16, &block_nlen))
       {
         cui_free(buf);
         return CUI_ERR_CORRUPT_DATA;
@@ -506,8 +501,8 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
       {
         uint32_t byte_val = 0;
         if(!br_read_bits(&br, 8, &byte_val)
-           || !out_append_byte(&buf, &len, &cap, (uint8_t)byte_val,
-                               expected_max))
+            || !out_append_byte(
+                &buf, &len, &cap, (uint8_t)byte_val, expected_max))
         {
           cui_free(buf);
           return CUI_ERR_CORRUPT_DATA;
@@ -534,9 +529,9 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
         dist_lengths[i] = 5;
 
       if(!huff_build(&lit_tree, lit_lengths, 288)
-         || !huff_build(&dist_tree, dist_lengths, 32)
-         || !inflate_huffman_block(&br, &lit_tree, &dist_tree, &buf, &len,
-                                   &cap, expected_max))
+          || !huff_build(&dist_tree, dist_lengths, 32)
+          || !inflate_huffman_block(
+              &br, &lit_tree, &dist_tree, &buf, &len, &cap, expected_max))
       {
         cui_free(buf);
         return CUI_ERR_CORRUPT_DATA;
@@ -544,9 +539,8 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
     }
     else if(btype == 2u)
     {
-      static const uint8_t cl_order[19]
-          = { 16, 17, 18, 0, 8,  7, 9,  6, 10, 5,
-              11, 4,  12, 3, 13, 2, 14, 1, 15 };
+      static const uint8_t cl_order[19] = { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5,
+        11, 4, 12, 3, 13, 2, 14, 1, 15 };
       uint32_t hlit = 0, hdist = 0, hclen = 0;
       uint8_t cl_lengths[19];
       uint8_t lengths[288 + 32];
@@ -557,7 +551,7 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
       uint32_t total_codes;
 
       if(!br_read_bits(&br, 5, &hlit) || !br_read_bits(&br, 5, &hdist)
-         || !br_read_bits(&br, 4, &hclen))
+          || !br_read_bits(&br, 4, &hclen))
       {
         cui_free(buf);
         return CUI_ERR_CORRUPT_DATA;
@@ -654,9 +648,9 @@ static cui_result zlib_inflate(const uint8_t *zdata, size_t zsize,
       }
 
       if(!huff_build(&lit_tree, lengths, (int)hlit)
-         || !huff_build(&dist_tree, lengths + hlit, (int)hdist)
-         || !inflate_huffman_block(&br, &lit_tree, &dist_tree, &buf, &len,
-                                   &cap, expected_max))
+          || !huff_build(&dist_tree, lengths + hlit, (int)hdist)
+          || !inflate_huffman_block(
+              &br, &lit_tree, &dist_tree, &buf, &len, &cap, expected_max))
       {
         cui_free(buf);
         return CUI_ERR_CORRUPT_DATA;
@@ -765,14 +759,14 @@ static cui_result decode_png(
                                               non-interlaced */
       }
       if(bit_depth != 8u
-         || (color_type != 0u && color_type != 2u && color_type != 3u
-             && color_type != 4u && color_type != 6u))
+          || (color_type != 0u && color_type != 2u && color_type != 3u
+              && color_type != 4u && color_type != 6u))
       {
         cui_free(idat_buf);
         return CUI_ERR_UNSUPPORTED_FORMAT;
       }
       if(width == 0 || height == 0 || width > CUI_IMAGE_MAX_DIMENSION
-         || height > CUI_IMAGE_MAX_DIMENSION)
+          || height > CUI_IMAGE_MAX_DIMENSION)
       {
         cui_free(idat_buf);
         return CUI_ERR_LIMIT_EXCEEDED;
@@ -965,7 +959,7 @@ static cui_result decode_png(
         uint8_t g = src[x * 3u + 1u];
         uint8_t b = src[x * 3u + 2u];
         uint8_t a = (has_trns && r == trns_rgb[0] && g == trns_rgb[1]
-                     && b == trns_rgb[2])
+                        && b == trns_rgb[2])
                         ? 0u
                         : 255u;
         dst[x * 4u + 0u] = r;
