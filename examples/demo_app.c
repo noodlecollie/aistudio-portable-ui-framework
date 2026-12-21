@@ -23,8 +23,7 @@ typedef struct demo_app
   int click_count;
 } demo_app;
 
-static void
-on_apply_clicked(cui_button *btn, void *ud)
+static void on_apply_clicked(cui_button *btn, void *ud)
 {
   demo_app *app = (demo_app *)ud;
   char msg[128];
@@ -36,8 +35,7 @@ on_apply_clicked(cui_button *btn, void *ud)
   (void)cui_label_set_text(&app->status_label, msg);
 }
 
-static void
-on_clear_clicked(cui_button *btn, void *ud)
+static void on_clear_clicked(cui_button *btn, void *ud)
 {
   demo_app *app = (demo_app *)ud;
   (void)btn;
@@ -45,8 +43,7 @@ on_clear_clicked(cui_button *btn, void *ud)
   (void)cui_label_set_text(&app->status_label, "Cleared text area.");
 }
 
-static void
-on_toggle_scale(cui_menu_item *item, void *ud)
+static void on_toggle_scale(cui_menu_item *item, void *ud)
 {
   demo_app *app = (demo_app *)ud;
   bool large = cui_menu_item_is_checked(item);
@@ -55,8 +52,7 @@ on_toggle_scale(cui_menu_item *item, void *ud)
                            large ? "UI Scale: 1.5x" : "UI Scale: 1.0x");
 }
 
-static void
-on_menu_reset(cui_menu_item *item, void *ud)
+static void on_menu_reset(cui_menu_item *item, void *ud)
 {
   demo_app *app = (demo_app *)ud;
   (void)item;
@@ -65,8 +61,7 @@ on_menu_reset(cui_menu_item *item, void *ud)
                                "Right-click anywhere for the context menu.");
 }
 
-static void
-on_menu_exit(cui_menu_item *item, void *ud)
+static void on_menu_exit(cui_menu_item *item, void *ud)
 {
   (void)item;
   (void)ud;
@@ -75,8 +70,7 @@ on_menu_exit(cui_menu_item *item, void *ud)
 
 /* Generates a small 16x16 8-bit RGBA PNG badge in memory (zero external
  * files). */
-static size_t
-build_demo_png_16x16(uint8_t *out)
+static size_t build_demo_png_16x16(uint8_t *out)
 {
   static const uint8_t sig[8] = { 137, 80, 78, 71, 13, 10, 26, 10 };
   uint8_t ihdr[13] = { 0, 0, 0, 16, 0, 0, 0, 16, 8, 6, 0, 0, 0 };
@@ -86,22 +80,22 @@ build_demo_png_16x16(uint8_t *out)
   uint32_t y;
 
   for(y = 0; y < 16; ++y)
+  {
+    uint8_t *row = raw + y * (1u + 16u * 4u);
+    uint32_t x;
+    row[0] = 0; /* Filter: None */
+    for(x = 0; x < 16; ++x)
     {
-      uint8_t *row = raw + y * (1u + 16u * 4u);
-      uint32_t x;
-      row[0] = 0; /* Filter: None */
-      for(x = 0; x < 16; ++x)
-        {
-          uint8_t *px = row + 1u + x * 4u;
-          int dx = (int)x - 8;
-          int dy = (int)y - 8;
-          int dist2 = dx * dx + dy * dy;
-          px[0] = 30;
-          px[1] = 110;
-          px[2] = 210;
-          px[3] = (dist2 <= 36) ? 255u : (dist2 <= 52 ? 128u : 0u);
-        }
+      uint8_t *px = row + 1u + x * 4u;
+      int dx = (int)x - 8;
+      int dy = (int)y - 8;
+      int dist2 = dx * dx + dy * dy;
+      px[0] = 30;
+      px[1] = 110;
+      px[2] = 210;
+      px[3] = (dist2 <= 36) ? 255u : (dist2 <= 52 ? 128u : 0u);
     }
+  }
 
   memcpy(out, sig, 8);
   pos = 8;
@@ -138,9 +132,8 @@ build_demo_png_16x16(uint8_t *out)
   return pos;
 }
 
-int WINAPI
-WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine,
-        int nCmdShow)
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
+    LPSTR lpCmdLine, int nCmdShow)
 {
   demo_app app;
   cui_window win;
@@ -171,9 +164,9 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine,
 
   memset(&app, 0, sizeof(app));
   if(cui_init() != CUI_OK)
-    {
-      return 1;
-    }
+  {
+    return 1;
+  }
 
   cui_window_init(&win, "Cui Demo (NT 3.1 -> Windows 11)", 520.0f, 360.0f);
 
@@ -206,9 +199,9 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine,
   (void)cui_image_load_memory(&badge, png_buf, png_len);
 
   cui_form_add_row(&form, CUI_WIDGET(&lbl_notes), CUI_WIDGET(&app.notes),
-                   cui_track_weight(1.0f));
+      cui_track_weight(1.0f));
   cui_form_add_row(&form, CUI_WIDGET(&lbl_badge), CUI_WIDGET(&badge),
-                   cui_track_fixed(24.0f));
+      cui_track_fixed(24.0f));
 
   cui_button_init(&btn_apply, "Inspect Status", on_apply_clicked, &app);
   cui_button_init(&btn_clear, "Clear Notes", on_clear_clicked, &app);
@@ -228,7 +221,7 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine,
   cui_menu_item_init_separator(&mi_sep);
   cui_menu_item_init_action(&mi_exit, "Exit", on_menu_exit, &app);
   cui_menu_item_init_checkable(&app.item_large_scale, "1.5x UI Scale", false,
-                               on_toggle_scale, &app);
+      on_toggle_scale, &app);
 
   cui_menu_item_init_submenu(&mi_file, "File", &file_menu);
   cui_menu_item_init_submenu(&mi_view, "View", &view_menu);
@@ -247,9 +240,9 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine,
   cui_window_set_root(&win, CUI_WIDGET(&root_grid));
 
   if(cui_window_create(&win) == CUI_OK)
-    {
-      cui_run(&win);
-    }
+  {
+    cui_run(&win);
+  }
 
   cui_shutdown();
   return 0;

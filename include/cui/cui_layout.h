@@ -86,17 +86,16 @@ extern "C"
   } cui_grid_layout;
 
   cui_result cui_grid_init(cui_grid_layout *grid, uint32_t rows,
-                           uint32_t cols);
+      uint32_t cols);
   cui_result cui_grid_set_row(cui_grid_layout *grid, uint32_t row,
-                              cui_track_spec spec);
+      cui_track_spec spec);
   cui_result cui_grid_set_col(cui_grid_layout *grid, uint32_t col,
-                              cui_track_spec spec);
+      cui_track_spec spec);
   cui_result cui_grid_add(cui_grid_layout *grid, cui_widget_header *widget,
-                          uint32_t row, uint32_t col);
+      uint32_t row, uint32_t col);
   cui_result cui_grid_add_span(cui_grid_layout *grid,
-                               cui_widget_header *widget, uint32_t row,
-                               uint32_t col, uint32_t row_span,
-                               uint32_t col_span);
+      cui_widget_header *widget, uint32_t row, uint32_t col, uint32_t row_span,
+      uint32_t col_span);
 
   /* =========================================================================
    * Form Layout (2-Column Label + Control Helper)
@@ -131,9 +130,8 @@ extern "C"
 
   cui_result cui_form_init(cui_form_layout *form);
   cui_result cui_form_add_row(cui_form_layout *form,
-                              cui_widget_header *label_widget,
-                              cui_widget_header *field_widget,
-                              cui_track_spec row_spec);
+      cui_widget_header *label_widget, cui_widget_header *field_widget,
+      cui_track_spec row_spec);
 
   /* =========================================================================
    * Pure Layout Solver (Also Directly Testable Without OS Windows)
@@ -146,10 +144,9 @@ extern "C"
    * track specifications.
    */
   cui_result cui_layout_solve_axis(int32_t origin_px, int32_t total_px,
-                                   cui_unit padding_units, cui_unit gap_units,
-                                   float scale, const cui_track_spec *tracks,
-                                   uint32_t count, int32_t *out_pos,
-                                   int32_t *out_size);
+      cui_unit padding_units, cui_unit gap_units, float scale,
+      const cui_track_spec *tracks, uint32_t count, int32_t *out_pos,
+      int32_t *out_size);
 
 #ifdef __cplusplus
 }

@@ -23,32 +23,30 @@ extern double strtod(const char *nptr, char **endptr);
  * C99 vsnprintf / snprintf with guaranteed NUL-termination
  * ========================================================================= */
 
-int
-vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
+int vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 {
   int written;
   if(!fmt)
-    {
-      return -1;
-    }
+  {
+    return -1;
+  }
   if(!buf || size == 0)
-    {
-      char scratch[1024];
-      written = _vsnprintf(scratch, sizeof(scratch) - 1u, fmt, ap);
-      return (written < 0) ? (int)(sizeof(scratch) - 1u) : written;
-    }
+  {
+    char scratch[1024];
+    written = _vsnprintf(scratch, sizeof(scratch) - 1u, fmt, ap);
+    return (written < 0) ? (int)(sizeof(scratch) - 1u) : written;
+  }
   written = _vsnprintf(buf, size - 1u, fmt, ap);
   if(written < 0)
-    {
-      buf[size - 1u] = '\0';
-      return (int)(size - 1u);
-    }
+  {
+    buf[size - 1u] = '\0';
+    return (int)(size - 1u);
+  }
   buf[(size_t)written < size ? (size_t)written : (size - 1u)] = '\0';
   return written;
 }
 
-int
-snprintf(char *buf, size_t size, const char *fmt, ...)
+int snprintf(char *buf, size_t size, const char *fmt, ...)
 {
   va_list ap;
   int res;
@@ -62,15 +60,13 @@ snprintf(char *buf, size_t size, const char *fmt, ...)
  * C99 strtoll / strtoull / strtof
  * ========================================================================= */
 
-static int
-nt31_isspace(int c)
+static int nt31_isspace(int c)
 {
   return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\v'
          || c == '\f';
 }
 
-static int
-nt31_digit_val(int c)
+static int nt31_digit_val(int c)
 {
   if(c >= '0' && c <= '9')
     return c - '0';
@@ -81,8 +77,7 @@ nt31_digit_val(int c)
   return -1;
 }
 
-unsigned long long
-strtoull(const char *nptr, char **endptr, int base)
+unsigned long long strtoull(const char *nptr, char **endptr, int base)
 {
   const char *p = nptr;
   int neg = 0;
@@ -90,50 +85,49 @@ strtoull(const char *nptr, char **endptr, int base)
   int any = 0;
 
   while(nt31_isspace((unsigned char)*p))
-    {
-      ++p;
-    }
+  {
+    ++p;
+  }
   if(*p == '-')
-    {
-      neg = 1;
-      ++p;
-    }
+  {
+    neg = 1;
+    ++p;
+  }
   else if(*p == '+')
-    {
-      ++p;
-    }
+  {
+    ++p;
+  }
 
   if((base == 0 || base == 16) && p[0] == '0' && (p[1] == 'x' || p[1] == 'X'))
-    {
-      p += 2;
-      base = 16;
-    }
+  {
+    p += 2;
+    base = 16;
+  }
   else if(base == 0)
-    {
-      base = (*p == '0') ? 8 : 10;
-    }
+  {
+    base = (*p == '0') ? 8 : 10;
+  }
 
   while(*p != '\0')
+  {
+    int d = nt31_digit_val((unsigned char)*p);
+    if(d < 0 || d >= base)
     {
-      int d = nt31_digit_val((unsigned char)*p);
-      if(d < 0 || d >= base)
-        {
-          break;
-        }
-      any = 1;
-      acc = (acc * (unsigned long long)base) + (unsigned long long)d;
-      ++p;
+      break;
     }
+    any = 1;
+    acc = (acc * (unsigned long long)base) + (unsigned long long)d;
+    ++p;
+  }
 
   if(endptr)
-    {
-      *endptr = (char *)(any ? p : nptr);
-    }
+  {
+    *endptr = (char *)(any ? p : nptr);
+  }
   return neg ? (0ULL - acc) : acc;
 }
 
-long long
-strtoll(const char *nptr, char **endptr, int base)
+long long strtoll(const char *nptr, char **endptr, int base)
 {
   const char *p = nptr;
   int neg = 0;
@@ -141,33 +135,32 @@ strtoll(const char *nptr, char **endptr, int base)
   char *end = NULL;
 
   while(nt31_isspace((unsigned char)*p))
-    {
-      ++p;
-    }
+  {
+    ++p;
+  }
   if(*p == '-')
-    {
-      neg = 1;
-      ++p;
-    }
+  {
+    neg = 1;
+    ++p;
+  }
   else if(*p == '+')
-    {
-      ++p;
-    }
+  {
+    ++p;
+  }
 
   uval = strtoull(p, &end, base);
   if(endptr)
-    {
-      *endptr = (end == p) ? (char *)nptr : end;
-    }
+  {
+    *endptr = (end == p) ? (char *)nptr : end;
+  }
   if(neg)
-    {
-      return -(long long)uval;
-    }
+  {
+    return -(long long)uval;
+  }
   return (long long)uval;
 }
 
-float
-strtof(const char *nptr, char **endptr)
+float strtof(const char *nptr, char **endptr)
 {
   return (float)strtod(nptr, endptr);
 }
@@ -236,53 +229,50 @@ __asm__ (".globl __alloca\n"
          "  ret\n");
 /* clang-format on */
 
-static void
-udivmod64(uint64_t num, uint64_t den, uint64_t *q_out, uint64_t *r_out)
+static void udivmod64(uint64_t num, uint64_t den, uint64_t *q_out,
+    uint64_t *r_out)
 {
   uint64_t q = 0;
   uint64_t r = 0;
   int i;
   if(den == 0)
-    {
-      if(q_out)
-        *q_out = 0;
-      if(r_out)
-        *r_out = 0;
-      return;
-    }
+  {
+    if(q_out)
+      *q_out = 0;
+    if(r_out)
+      *r_out = 0;
+    return;
+  }
   for(i = 63; i >= 0; --i)
+  {
+    r = (r << 1) | ((num >> i) & 1ULL);
+    if(r >= den)
     {
-      r = (r << 1) | ((num >> i) & 1ULL);
-      if(r >= den)
-        {
-          r -= den;
-          q |= (1ULL << i);
-        }
+      r -= den;
+      q |= (1ULL << i);
     }
+  }
   if(q_out)
     *q_out = q;
   if(r_out)
     *r_out = r;
 }
 
-uint64_t
-__udivdi3(uint64_t a, uint64_t b)
+uint64_t __udivdi3(uint64_t a, uint64_t b)
 {
   uint64_t q = 0;
   udivmod64(a, b, &q, NULL);
   return q;
 }
 
-uint64_t
-__umoddi3(uint64_t a, uint64_t b)
+uint64_t __umoddi3(uint64_t a, uint64_t b)
 {
   uint64_t r = 0;
   udivmod64(a, b, NULL, &r);
   return r;
 }
 
-int64_t
-__divdi3(int64_t a, int64_t b)
+int64_t __divdi3(int64_t a, int64_t b)
 {
   int neg = ((a < 0) ^ (b < 0));
   uint64_t ua = (a < 0) ? (0ULL - (uint64_t)a) : (uint64_t)a;
@@ -291,8 +281,7 @@ __divdi3(int64_t a, int64_t b)
   return neg ? -(int64_t)q : (int64_t)q;
 }
 
-int64_t
-__moddi3(int64_t a, int64_t b)
+int64_t __moddi3(int64_t a, int64_t b)
 {
   int neg = (a < 0);
   uint64_t ua = (a < 0) ? (0ULL - (uint64_t)a) : (uint64_t)a;
@@ -305,8 +294,7 @@ __moddi3(int64_t a, int64_t b)
  * MinGW/Clang may emit a call to __main (COFF symbol ___main) from main()
  * when targeting i686-w64-mingw32. Provide a no-op stub under -nostdlib.
  */
-void
-__main(void)
+void __main(void)
 {
 }
 
@@ -315,14 +303,12 @@ __main(void)
  * __ms_* or __mingw_* helper symbols that normally live in libmingwex.a.
  * Forward them to our crtdll-backed C99 vsnprintf implementation.
  */
-int
-__ms_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
+int __ms_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 {
   return vsnprintf(buf, size, fmt, ap);
 }
 
-int
-__ms_snprintf(char *buf, size_t size, const char *fmt, ...)
+int __ms_snprintf(char *buf, size_t size, const char *fmt, ...)
 {
   va_list ap;
   int res;
@@ -332,14 +318,12 @@ __ms_snprintf(char *buf, size_t size, const char *fmt, ...)
   return res;
 }
 
-int
-__mingw_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
+int __mingw_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 {
   return vsnprintf(buf, size, fmt, ap);
 }
 
-int
-__mingw_snprintf(char *buf, size_t size, const char *fmt, ...)
+int __mingw_snprintf(char *buf, size_t size, const char *fmt, ...)
 {
   va_list ap;
   int res;

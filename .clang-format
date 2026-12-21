@@ -10,4 +10,9 @@ UseTab: Never
 # Preserve explicit include order (required for WIN32_LEAN_AND_MEAN / Win32 headers)
 SortIncludes: Never
 SpaceBeforeParens: Never
+BreakBeforeBraces: Allman
+AlignAfterOpenBracket: DontAlign
+BreakAfterReturnType: Automatic
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: Empty
 ...

@@ -42,26 +42,26 @@ void cui_alloc_reset_for_init(void);
 
 /* Validates and copies UTF-8 up to max_bytes, replacing invalid sequences. */
 cui_result cui_utf8_copy_bounded(const char *src, size_t max_bytes,
-                                 char **out_copy, size_t *out_len);
+    char **out_copy, size_t *out_len);
 
 /* Normalizes \r\n and \r to \n in UTF-8, enforcing max_bytes contract. */
 cui_result cui_utf8_normalize_lf(const char *src, size_t max_bytes,
-                                 char **out_copy, size_t *out_len);
+    char **out_copy, size_t *out_len);
 
 /* Converts normalized \n UTF-8 text to \r\n for Win32 EDIT controls. */
 cui_result cui_utf8_to_crlf(const char *src, char **out_copy, size_t *out_len);
 
 /* Pure-C99 UTF-8 <-> UTF-16LE (never depends on CP_UTF8). */
 cui_result cui_utf8_to_utf16(const char *utf8, uint16_t **out_utf16,
-                             size_t *out_units);
+    size_t *out_units);
 cui_result cui_utf16_to_utf8(const uint16_t *utf16, size_t units,
-                             char **out_utf8, size_t *out_bytes);
+    char **out_utf8, size_t *out_bytes);
 
 /* Pure-C99 UTF-8 <-> Windows-1252/ANSI fallback (for future Win9x targets). */
 cui_result cui_utf8_to_ansi(const char *utf8, char **out_ansi,
-                            size_t *out_bytes);
+    size_t *out_bytes);
 cui_result cui_ansi_to_utf8(const char *ansi, size_t bytes, char **out_utf8,
-                            size_t *out_bytes);
+    size_t *out_bytes);
 
 /* =========================================================================
  * Built-In C99 BMP & PNG Image Decoders (with 8-bit Alpha Compositing)
@@ -76,8 +76,7 @@ typedef struct cui_decoded_dib
 } cui_decoded_dib;
 
 cui_result cui_image_decode_memory(const uint8_t *data, size_t size,
-                                   cui_color background,
-                                   cui_decoded_dib *out_dib);
+    cui_color background, cui_decoded_dib *out_dib);
 
 /* =========================================================================
  * Platform Backend Vtable Interface
@@ -158,17 +157,17 @@ cui_menu_item *cui_core_find_menu_item_by_id(uint32_t command_id);
 
 /* Platform-to-core event dispatchers */
 void cui_core_dispatch_window_resize(cui_window *win, int32_t width,
-                                     int32_t height);
+    int32_t height);
 void cui_core_dispatch_window_close(cui_window *win);
 void cui_core_dispatch_button_click(cui_button *btn);
 void cui_core_dispatch_text_area_changed(cui_text_area *ta,
-                                         const char *raw_utf8);
+    const char *raw_utf8);
 void cui_core_dispatch_menu_command(uint32_t command_id);
 
 /* Internal layout tree helpers */
 cui_result cui_layout_realize_tree(cui_window *win, cui_widget_header *node);
 cui_result cui_layout_apply_tree(cui_widget_header *node, cui_rect bounds,
-                                 float scale);
+    float scale);
 void cui_layout_free_widget_buffers(cui_widget_header *widget);
 
 #endif /* CUI_INTERNAL_H */

@@ -19,48 +19,42 @@ typedef struct test_ctx
   int closes;
 } test_ctx;
 
-static void
-on_btn_click(cui_button *btn, void *ud)
+static void on_btn_click(cui_button *btn, void *ud)
 {
   test_ctx *ctx = (test_ctx *)ud;
   (void)btn;
   ctx->button_clicks++;
 }
 
-static void
-on_text_change(cui_text_area *ta, void *ud)
+static void on_text_change(cui_text_area *ta, void *ud)
 {
   test_ctx *ctx = (test_ctx *)ud;
   (void)ta;
   ctx->text_changes++;
 }
 
-static void
-on_menu_action(cui_menu_item *item, void *ud)
+static void on_menu_action(cui_menu_item *item, void *ud)
 {
   test_ctx *ctx = (test_ctx *)ud;
   (void)item;
   ctx->menu_clicks++;
 }
 
-static void
-on_menu_check(cui_menu_item *item, void *ud)
+static void on_menu_check(cui_menu_item *item, void *ud)
 {
   test_ctx *ctx = (test_ctx *)ud;
   ctx->check_toggles++;
   ctx->last_checked = cui_menu_item_is_checked(item);
 }
 
-static void
-on_win_close(cui_window *win, void *ud)
+static void on_win_close(cui_window *win, void *ud)
 {
   test_ctx *ctx = (test_ctx *)ud;
   (void)win;
   ctx->closes++;
 }
 
-static int
-test_full_widget_menu_layout_and_zero_leaks(void)
+static int test_full_widget_menu_layout_and_zero_leaks(void)
 {
   test_ctx ctx;
   cui_window win;
@@ -113,8 +107,8 @@ test_full_widget_menu_layout_and_zero_leaks(void)
   cui_button_init(&btn_save, "Save", on_btn_click, &ctx);
 
   CUI_CHECK_EQ(cui_form_add_row(&form, CUI_WIDGET(&lbl_name),
-                                CUI_WIDGET(&notes), cui_track_weight(1.0f)),
-               CUI_OK);
+      CUI_WIDGET(&notes), cui_track_weight(1.0f)),
+      CUI_OK);
   CUI_CHECK_EQ(cui_grid_add(&root_grid, CUI_WIDGET(&form), 0, 0), CUI_OK);
   CUI_CHECK_EQ(cui_grid_add(&root_grid, CUI_WIDGET(&btn_save), 1, 0), CUI_OK);
 
@@ -126,7 +120,7 @@ test_full_widget_menu_layout_and_zero_leaks(void)
   cui_menu_item_init_action(&mi_open, "Open", on_menu_action, &ctx);
   cui_menu_item_init_separator(&mi_sep);
   cui_menu_item_init_checkable(&mi_wrap, "Word Wrap", true, on_menu_check,
-                               &ctx);
+      &ctx);
   cui_menu_item_init_submenu(&mi_file_sub, "File", &file_menu);
   cui_menu_item_init_action(&mi_ctx_copy, "Copy", on_menu_action, &ctx);
 
@@ -186,8 +180,7 @@ test_full_widget_menu_layout_and_zero_leaks(void)
   return 0;
 }
 
-int
-main(void)
+int main(void)
 {
   CUI_RUN_TEST(test_full_widget_menu_layout_and_zero_leaks);
   CUI_TEST_SUMMARY();

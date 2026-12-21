@@ -6,8 +6,7 @@
 #include "cui_win32_text.h"
 #include <string.h>
 
-void *
-cui_win32_get_user_ptr(HWND hwnd)
+void *cui_win32_get_user_ptr(HWND hwnd)
 {
 #if defined(_WIN64)
   return (void *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
@@ -18,8 +17,7 @@ cui_win32_get_user_ptr(HWND hwnd)
 #endif
 }
 
-void
-cui_win32_set_user_ptr(HWND hwnd, void *ptr)
+void cui_win32_set_user_ptr(HWND hwnd, void *ptr)
 {
 #if defined(_WIN64)
   SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)ptr);
@@ -30,18 +28,17 @@ cui_win32_set_user_ptr(HWND hwnd, void *ptr)
 #endif
 }
 
-ATOM
-cui_win32_register_class(HINSTANCE hinst, const char *class_utf8, WNDPROC proc,
-                         HBRUSH bg_brush)
+ATOM cui_win32_register_class(HINSTANCE hinst, const char *class_utf8,
+    WNDPROC proc, HBRUSH bg_brush)
 {
   ATOM atom = 0;
 #if CUI_WIN32_ANSI_MODE
   char *cls_a = NULL;
   WNDCLASSA wc;
   if(cui_utf8_to_ansi(class_utf8, &cls_a, NULL) != CUI_OK)
-    {
-      return 0;
-    }
+  {
+    return 0;
+  }
   memset(&wc, 0, sizeof(wc));
   wc.style = CS_HREDRAW | CS_VREDRAW;
   wc.lpfnWndProc = proc;
@@ -55,9 +52,9 @@ cui_win32_register_class(HINSTANCE hinst, const char *class_utf8, WNDPROC proc,
   uint16_t *cls_w = NULL;
   WNDCLASSW wc;
   if(cui_utf8_to_utf16(class_utf8, &cls_w, NULL) != CUI_OK)
-    {
-      return 0;
-    }
+  {
+    return 0;
+  }
   memset(&wc, 0, sizeof(wc));
   wc.style = CS_HREDRAW | CS_VREDRAW;
   wc.lpfnWndProc = proc;
@@ -71,93 +68,88 @@ cui_win32_register_class(HINSTANCE hinst, const char *class_utf8, WNDPROC proc,
   return atom;
 }
 
-void
-cui_win32_unregister_class(HINSTANCE hinst, const char *class_utf8)
+void cui_win32_unregister_class(HINSTANCE hinst, const char *class_utf8)
 {
 #if CUI_WIN32_ANSI_MODE
   char *cls_a = NULL;
   if(cui_utf8_to_ansi(class_utf8, &cls_a, NULL) == CUI_OK)
-    {
-      UnregisterClassA(cls_a, hinst);
-      cui_free(cls_a);
-    }
+  {
+    UnregisterClassA(cls_a, hinst);
+    cui_free(cls_a);
+  }
 #else
   uint16_t *cls_w = NULL;
   if(cui_utf8_to_utf16(class_utf8, &cls_w, NULL) == CUI_OK)
-    {
-      UnregisterClassW((LPCWSTR)cls_w, hinst);
-      cui_free(cls_w);
-    }
+  {
+    UnregisterClassW((LPCWSTR)cls_w, hinst);
+    cui_free(cls_w);
+  }
 #endif
 }
 
-HWND
-cui_win32_create_window(DWORD ex_style, const char *class_utf8,
-                        const char *text_utf8, DWORD style, int x, int y,
-                        int w, int h, HWND parent, HMENU menu_or_id,
-                        HINSTANCE hinst, void *param)
+HWND cui_win32_create_window(DWORD ex_style, const char *class_utf8,
+    const char *text_utf8, DWORD style, int x, int y, int w, int h,
+    HWND parent, HMENU menu_or_id, HINSTANCE hinst, void *param)
 {
   HWND hwnd = NULL;
 #if CUI_WIN32_ANSI_MODE
   char *cls_a = NULL;
   char *txt_a = NULL;
   if(cui_utf8_to_ansi(class_utf8, &cls_a, NULL) != CUI_OK)
-    {
-      return NULL;
-    }
+  {
+    return NULL;
+  }
   if(cui_utf8_to_ansi(text_utf8 ? text_utf8 : "", &txt_a, NULL) != CUI_OK)
-    {
-      cui_free(cls_a);
-      return NULL;
-    }
+  {
+    cui_free(cls_a);
+    return NULL;
+  }
   hwnd = CreateWindowExA(ex_style, cls_a, txt_a, style, x, y, w, h, parent,
-                         menu_or_id, hinst, param);
+      menu_or_id, hinst, param);
   cui_free(txt_a);
   cui_free(cls_a);
 #else
   uint16_t *cls_w = NULL;
   uint16_t *txt_w = NULL;
   if(cui_utf8_to_utf16(class_utf8, &cls_w, NULL) != CUI_OK)
-    {
-      return NULL;
-    }
+  {
+    return NULL;
+  }
   if(cui_utf8_to_utf16(text_utf8 ? text_utf8 : "", &txt_w, NULL) != CUI_OK)
-    {
-      cui_free(cls_w);
-      return NULL;
-    }
+  {
+    cui_free(cls_w);
+    return NULL;
+  }
   hwnd = CreateWindowExW(ex_style, (LPCWSTR)cls_w, (LPCWSTR)txt_w, style, x, y,
-                         w, h, parent, menu_or_id, hinst, param);
+      w, h, parent, menu_or_id, hinst, param);
   cui_free(txt_w);
   cui_free(cls_w);
 #endif
   return hwnd;
 }
 
-BOOL
-cui_win32_set_window_text(HWND hwnd, const char *utf8_text)
+BOOL cui_win32_set_window_text(HWND hwnd, const char *utf8_text)
 {
   BOOL ok = FALSE;
 #if CUI_WIN32_ANSI_MODE
   char *txt_a = NULL;
   if(cui_utf8_to_ansi(utf8_text ? utf8_text : "", &txt_a, NULL) == CUI_OK)
-    {
-      ok = SetWindowTextA(hwnd, txt_a);
-      cui_free(txt_a);
-    }
+  {
+    ok = SetWindowTextA(hwnd, txt_a);
+    cui_free(txt_a);
+  }
 #else
   uint16_t *txt_w = NULL;
   if(cui_utf8_to_utf16(utf8_text ? utf8_text : "", &txt_w, NULL) == CUI_OK)
-    {
-      ok = SetWindowTextW(hwnd, (LPCWSTR)txt_w);
-      cui_free(txt_w);
-    }
+  {
+    ok = SetWindowTextW(hwnd, (LPCWSTR)txt_w);
+    cui_free(txt_w);
+  }
 #endif
   return ok;
 }
 
-cui_result
-cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8)
+cui_result cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8)
 {
 #if CUI_WIN32_ANSI_MODE
   int len = GetWindowTextLengthA(hwnd);
@@ -165,14 +157,14 @@ cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8)
   int got;
   cui_result res;
   if(len < 0)
-    {
-      len = 0;
-    }
+  {
+    len = 0;
+  }
   buf = (char *)cui_alloc((size_t)len + 1u);
   if(!buf)
-    {
-      return CUI_ERR_OUT_OF_MEMORY;
-    }
+  {
+    return CUI_ERR_OUT_OF_MEMORY;
+  }
   got = GetWindowTextA(hwnd, buf, len + 1);
   buf[got > 0 ? got : 0] = '\0';
   res = cui_ansi_to_utf8(buf, (size_t)(got > 0 ? got : 0), out_utf8, NULL);
@@ -184,14 +176,14 @@ cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8)
   int got;
   cui_result res;
   if(len < 0)
-    {
-      len = 0;
-    }
+  {
+    len = 0;
+  }
   buf = (uint16_t *)cui_alloc(((size_t)len + 1u) * sizeof(uint16_t));
   if(!buf)
-    {
-      return CUI_ERR_OUT_OF_MEMORY;
-    }
+  {
+    return CUI_ERR_OUT_OF_MEMORY;
+  }
   got = GetWindowTextW(hwnd, (LPWSTR)buf, len + 1);
   buf[got > 0 ? got : 0] = 0;
   res = cui_utf16_to_utf8(buf, (size_t)(got > 0 ? got : 0), out_utf8, NULL);
@@ -200,49 +192,47 @@ cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8)
 #endif
 }
 
-BOOL
-cui_win32_append_menu(HMENU hmenu, UINT flags, UINT_PTR id_or_sub,
-                      const char *label_utf8)
+BOOL cui_win32_append_menu(HMENU hmenu, UINT flags, UINT_PTR id_or_sub,
+    const char *label_utf8)
 {
   BOOL ok = FALSE;
   if((flags & MF_SEPARATOR) != 0u)
-    {
+  {
 #if CUI_WIN32_ANSI_MODE
-      return AppendMenuA(hmenu, MF_SEPARATOR, 0, NULL);
+    return AppendMenuA(hmenu, MF_SEPARATOR, 0, NULL);
 #else
-      return AppendMenuW(hmenu, MF_SEPARATOR, 0, NULL);
+    return AppendMenuW(hmenu, MF_SEPARATOR, 0, NULL);
 #endif
-    }
+  }
 #if CUI_WIN32_ANSI_MODE
   {
     char *txt_a = NULL;
     if(cui_utf8_to_ansi(label_utf8 ? label_utf8 : "", &txt_a, NULL) == CUI_OK)
-      {
-        ok = AppendMenuA(hmenu, flags, id_or_sub, txt_a);
-        cui_free(txt_a);
-      }
+    {
+      ok = AppendMenuA(hmenu, flags, id_or_sub, txt_a);
+      cui_free(txt_a);
+    }
   }
 #else
   {
     uint16_t *txt_w = NULL;
     if(cui_utf8_to_utf16(label_utf8 ? label_utf8 : "", &txt_w, NULL) == CUI_OK)
-      {
-        ok = AppendMenuW(hmenu, flags, id_or_sub, (LPCWSTR)txt_w);
-        cui_free(txt_w);
-      }
+    {
+      ok = AppendMenuW(hmenu, flags, id_or_sub, (LPCWSTR)txt_w);
+      cui_free(txt_w);
+    }
   }
 #endif
   return ok;
 }
 
-HFONT
-cui_win32_create_ui_font(float scale)
+HFONT cui_win32_create_ui_font(float scale)
 {
   int px_height = (int)(13.0f * scale + 0.5f);
   if(px_height < 8)
-    {
-      px_height = 8;
-    }
+  {
+    px_height = 8;
+  }
   /* MS Sans Serif is available on Windows NT 3.1 through Windows 11. */
   return CreateFontA(-px_height, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
                      DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
@@ -250,8 +240,7 @@ cui_win32_create_ui_font(float scale)
                      "MS Sans Serif");
 }
 
-LRESULT
-cui_win32_def_window_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+LRESULT cui_win32_def_window_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
 #if CUI_WIN32_ANSI_MODE
   return DefWindowProcA(hwnd, msg, wp, lp);
@@ -260,8 +249,7 @@ cui_win32_def_window_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 #endif
 }
 
-BOOL
-cui_win32_get_message(MSG *msg, HWND hwnd)
+BOOL cui_win32_get_message(MSG *msg, HWND hwnd)
 {
 #if CUI_WIN32_ANSI_MODE
   return GetMessageA(msg, hwnd, 0, 0);
@@ -270,8 +258,7 @@ cui_win32_get_message(MSG *msg, HWND hwnd)
 #endif
 }
 
-BOOL
-cui_win32_peek_message(MSG *msg, HWND hwnd)
+BOOL cui_win32_peek_message(MSG *msg, HWND hwnd)
 {
 #if CUI_WIN32_ANSI_MODE
   return PeekMessageA(msg, hwnd, 0, 0, PM_REMOVE);
@@ -280,8 +267,7 @@ cui_win32_peek_message(MSG *msg, HWND hwnd)
 #endif
 }
 
-LRESULT
-cui_win32_dispatch_message(const MSG *msg)
+LRESULT cui_win32_dispatch_message(const MSG *msg)
 {
 #if CUI_WIN32_ANSI_MODE
   return DispatchMessageA(msg);
@@ -290,8 +276,7 @@ cui_win32_dispatch_message(const MSG *msg)
 #endif
 }
 
-LRESULT
-cui_win32_send_message(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+LRESULT cui_win32_send_message(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
 #if CUI_WIN32_ANSI_MODE
   return SendMessageA(hwnd, msg, wp, lp);

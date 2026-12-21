@@ -31,19 +31,18 @@ void cui_win32_set_user_ptr(HWND hwnd, void *ptr);
 
 /* Text-abstracted Win32 wrappers (strictly NT 3.1 RTM/SP3 safe). */
 ATOM cui_win32_register_class(HINSTANCE hinst, const char *class_utf8,
-                              WNDPROC proc, HBRUSH bg_brush);
+    WNDPROC proc, HBRUSH bg_brush);
 void cui_win32_unregister_class(HINSTANCE hinst, const char *class_utf8);
 
 HWND cui_win32_create_window(DWORD ex_style, const char *class_utf8,
-                             const char *text_utf8, DWORD style, int x, int y,
-                             int w, int h, HWND parent, HMENU menu_or_id,
-                             HINSTANCE hinst, void *param);
+    const char *text_utf8, DWORD style, int x, int y, int w, int h,
+    HWND parent, HMENU menu_or_id, HINSTANCE hinst, void *param);
 
 BOOL cui_win32_set_window_text(HWND hwnd, const char *utf8_text);
 cui_result cui_win32_get_window_text_utf8(HWND hwnd, char **out_utf8);
 
 BOOL cui_win32_append_menu(HMENU hmenu, UINT flags, UINT_PTR id_or_sub,
-                           const char *label_utf8);
+    const char *label_utf8);
 
 HFONT cui_win32_create_ui_font(float scale);
 

@@ -13,8 +13,7 @@
  * Helper: Build a valid uncompressed 24-bit BMP in memory
  * ========================================================================= */
 
-static size_t
-build_test_bmp_2x2(uint8_t out[128])
+static size_t build_test_bmp_2x2(uint8_t out[128])
 {
   /* 2x2 24-bit bottom-up BMP: row stride = 8 bytes (6 bytes + 2 pad) */
   size_t pixel_bytes = 16;
@@ -52,8 +51,7 @@ build_test_bmp_2x2(uint8_t out[128])
  * Helper: Build a valid 2x1 8-bit RGBA PNG (stored zlib block) in memory
  * ========================================================================= */
 
-static void
-write_be32(uint8_t *p, uint32_t v)
+static void write_be32(uint8_t *p, uint32_t v)
 {
   p[0] = (uint8_t)((v >> 24) & 0xFFu);
   p[1] = (uint8_t)((v >> 16) & 0xFFu);
@@ -61,23 +59,21 @@ write_be32(uint8_t *p, uint32_t v)
   p[3] = (uint8_t)(v & 0xFFu);
 }
 
-static size_t
-append_png_chunk(uint8_t *dst, size_t pos, const char type[4],
-                 const uint8_t *payload, uint32_t len)
+static size_t append_png_chunk(uint8_t *dst, size_t pos, const char type[4],
+    const uint8_t *payload, uint32_t len)
 {
   write_be32(dst + pos, len);
   memcpy(dst + pos + 4, type, 4);
   if(len > 0)
-    {
-      memcpy(dst + pos + 8, payload, len);
-    }
+  {
+    memcpy(dst + pos + 8, payload, len);
+  }
   /* CRC placeholder (decoder validates structure & DEFLATE stream) */
   write_be32(dst + pos + 8 + len, 0);
   return pos + 12u + len;
 }
 
-static size_t
-build_test_rgba_png_2x1(uint8_t out[256])
+static size_t build_test_rgba_png_2x1(uint8_t out[256])
 {
   static const uint8_t sig[8] = { 137, 80, 78, 71, 13, 10, 26, 10 };
   uint8_t ihdr[13];
@@ -117,8 +113,7 @@ build_test_rgba_png_2x1(uint8_t out[256])
  * Tests
  * ========================================================================= */
 
-static int
-test_semantic_version(void)
+static int test_semantic_version(void)
 {
   cui_version v = cui_get_version();
   CUI_CHECK_EQ(v.major, CUI_VERSION_MAJOR);
@@ -128,8 +123,7 @@ test_semantic_version(void)
   return 0;
 }
 
-static int
-test_utf8_utf16_and_ansi(void)
+static int test_utf8_utf16_and_ansi(void)
 {
   /* ASCII + Latin-1 (é = C3 A9) + Euro (€ = E2 82 AC) + 4-byte emoji (😀 = F0
    * 9F 98 80) */
@@ -170,8 +164,7 @@ test_utf8_utf16_and_ansi(void)
   return 0;
 }
 
-static int
-test_line_endings_and_limits(void)
+static int test_line_endings_and_limits(void)
 {
   char *norm = NULL;
   size_t norm_len = 0;
@@ -196,8 +189,7 @@ test_line_endings_and_limits(void)
   return 0;
 }
 
-static int
-test_bmp_and_png_8bit_alpha_decoders(void)
+static int test_bmp_and_png_8bit_alpha_decoders(void)
 {
   uint8_t bmp[128];
   size_t bmp_len = build_test_bmp_2x2(bmp);
@@ -244,8 +236,7 @@ test_bmp_and_png_8bit_alpha_decoders(void)
   return 0;
 }
 
-static int
-test_layout_solver_weights_fixed_and_scale(void)
+static int test_layout_solver_weights_fixed_and_scale(void)
 {
   cui_track_spec tracks[3];
   int32_t pos[3];
@@ -283,8 +274,7 @@ test_layout_solver_weights_fixed_and_scale(void)
   return 0;
 }
 
-int
-main(void)
+int main(void)
 {
   CUI_RUN_TEST(test_semantic_version);
   CUI_RUN_TEST(test_utf8_utf16_and_ansi);

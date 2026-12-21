@@ -25,38 +25,34 @@ typedef struct parity_state
   int menu_checks;
 } parity_state;
 
-static void
-parity_on_click(cui_button *btn, void *ud)
+static void parity_on_click(cui_button *btn, void *ud)
 {
   parity_state *st = (parity_state *)ud;
   (void)btn;
   st->clicks++;
 }
 
-static void
-parity_on_text(cui_text_area *ta, void *ud)
+static void parity_on_text(cui_text_area *ta, void *ud)
 {
   parity_state *st = (parity_state *)ud;
   (void)ta;
   st->text_changes++;
 }
 
-static void
-parity_on_menu(cui_menu_item *item, void *ud)
+static void parity_on_menu(cui_menu_item *item, void *ud)
 {
   parity_state *st = (parity_state *)ud;
   if(item->kind == CUI_MENU_ITEM_CHECKABLE)
-    {
-      st->menu_checks++;
-    }
+  {
+    st->menu_checks++;
+  }
   else
-    {
-      st->menu_actions++;
-    }
+  {
+    st->menu_actions++;
+  }
 }
 
-static size_t
-make_1x1_png_rgba(uint8_t out[128])
+static size_t make_1x1_png_rgba(uint8_t out[128])
 {
   static const uint8_t sig[8] = { 137, 80, 78, 71, 13, 10, 26, 10 };
   uint8_t ihdr[13] = { 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0 };
@@ -83,8 +79,7 @@ make_1x1_png_rgba(uint8_t out[128])
   return p;
 }
 
-static int
-test_win32_controls_and_parity(void)
+static int test_win32_controls_and_parity(void)
 {
   parity_state st;
   cui_window win;
@@ -128,7 +123,7 @@ test_win32_controls_and_parity(void)
   text_area.on_change = parity_on_text;
   text_area.user_data = &st;
   cui_form_add_row(&form, CUI_WIDGET(&label), CUI_WIDGET(&text_area),
-                   cui_track_weight(1.0f));
+      cui_track_weight(1.0f));
 
   cui_image_init(&image, cui_rgb(200, 200, 200));
   CUI_CHECK_EQ(cui_image_load_memory(&image, png_buf, png_len), CUI_OK);
@@ -169,17 +164,16 @@ test_win32_controls_and_parity(void)
 
   /* Synthesize button click via Win32 WM_COMMAND */
   SendMessageA(main_hwnd, WM_COMMAND,
-               MAKEWPARAM(button.base._priv.control_id, BN_CLICKED),
-               (LPARAM)btn_hwnd);
+      MAKEWPARAM(button.base._priv.control_id, BN_CLICKED), (LPARAM)btn_hwnd);
   CUI_CHECK_EQ(st.clicks, 1);
 
   /* Synthesize menu bar & checkable menu & context menu commands */
   SendMessageA(main_hwnd, WM_COMMAND, MAKEWPARAM(mi_act._priv.command_id, 0),
-               0);
+      0);
   SendMessageA(main_hwnd, WM_COMMAND, MAKEWPARAM(mi_ctx._priv.command_id, 0),
-               0);
+      0);
   SendMessageA(main_hwnd, WM_COMMAND, MAKEWPARAM(mi_chk._priv.command_id, 0),
-               0);
+      0);
   CUI_CHECK_EQ(st.menu_actions, 2);
   CUI_CHECK_EQ(st.menu_checks, 1);
   CUI_CHECK(cui_menu_item_is_checked(&mi_chk) == true);
@@ -187,8 +181,7 @@ test_win32_controls_and_parity(void)
   /* Synthesize user edit in Win32 EDIT control and verify \r\n -> \n parity */
   SetWindowTextA(ta_hwnd, "Alpha\r\nBeta");
   SendMessageA(main_hwnd, WM_COMMAND,
-               MAKEWPARAM(text_area.base._priv.control_id, EN_CHANGE),
-               (LPARAM)ta_hwnd);
+      MAKEWPARAM(text_area.base._priv.control_id, EN_CHANGE), (LPARAM)ta_hwnd);
   CUI_CHECK_EQ(st.text_changes, 1);
   CUI_CHECK_STR_EQ(cui_text_area_get_text(&text_area), "Alpha\nBeta");
 
@@ -205,8 +198,7 @@ test_win32_controls_and_parity(void)
   return 0;
 }
 
-int
-main(void)
+int main(void)
 {
   CUI_RUN_TEST(test_win32_controls_and_parity);
   CUI_TEST_SUMMARY();

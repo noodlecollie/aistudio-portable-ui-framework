@@ -36,60 +36,58 @@ extern int main(int argc, char **argv);
 static char s_cmd_copy[NT31_CMD_BUF_SIZE];
 static char *s_argv[NT31_MAX_ARGS + 1];
 
-static int
-nt31_parse_cmdline(const char *cmd, char **argv_out, int max_args)
+static int nt31_parse_cmdline(const char *cmd, char **argv_out, int max_args)
 {
   int argc = 0;
   size_t out_pos = 0;
   const char *p = cmd ? cmd : "";
 
   while(*p != '\0' && argc < max_args)
+  {
+    int in_quotes = 0;
+    char *arg_start;
+
+    while(*p == ' ' || *p == '\t')
     {
-      int in_quotes = 0;
-      char *arg_start;
-
-      while(*p == ' ' || *p == '\t')
-        {
-          ++p;
-        }
-      if(*p == '\0')
-        {
-          break;
-        }
-      if(out_pos + 1u >= NT31_CMD_BUF_SIZE)
-        {
-          break;
-        }
-
-      arg_start = &s_cmd_copy[out_pos];
-      while(*p != '\0')
-        {
-          if(*p == '"')
-            {
-              in_quotes = !in_quotes;
-              ++p;
-              continue;
-            }
-          if(!in_quotes && (*p == ' ' || *p == '\t'))
-            {
-              break;
-            }
-          if(out_pos + 1u < NT31_CMD_BUF_SIZE)
-            {
-              s_cmd_copy[out_pos++] = *p;
-            }
-          ++p;
-        }
-      s_cmd_copy[out_pos++] = '\0';
-      argv_out[argc++] = arg_start;
+      ++p;
     }
+    if(*p == '\0')
+    {
+      break;
+    }
+    if(out_pos + 1u >= NT31_CMD_BUF_SIZE)
+    {
+      break;
+    }
+
+    arg_start = &s_cmd_copy[out_pos];
+    while(*p != '\0')
+    {
+      if(*p == '"')
+      {
+        in_quotes = !in_quotes;
+        ++p;
+        continue;
+      }
+      if(!in_quotes && (*p == ' ' || *p == '\t'))
+      {
+        break;
+      }
+      if(out_pos + 1u < NT31_CMD_BUF_SIZE)
+      {
+        s_cmd_copy[out_pos++] = *p;
+      }
+      ++p;
+    }
+    s_cmd_copy[out_pos++] = '\0';
+    argv_out[argc++] = arg_start;
+  }
 
   argv_out[argc] = NULL;
   return argc;
 }
 
-void
-mainCRTStartup(void)
+void mainCRTStartup(void)
 {
   const char *cmd = GetCommandLineA();
   int argc = nt31_parse_cmdline(cmd, s_argv, NT31_MAX_ARGS);
@@ -100,37 +98,35 @@ mainCRTStartup(void)
 #else /* CUI_NT31_GUI_ENTRY */
 
 extern int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
-                          LPSTR lpCmdLine, int nCmdShow);
+    LPSTR lpCmdLine, int nCmdShow);
 
-static char *
-nt31_skip_program_name(char *cmd)
+static char *nt31_skip_program_name(char *cmd)
 {
   int in_quotes = 0;
   if(!cmd)
-    {
-      return "";
-    }
+  {
+    return "";
+  }
   while(*cmd != '\0')
+  {
+    if(*cmd == '"')
     {
-      if(*cmd == '"')
-        {
-          in_quotes = !in_quotes;
-        }
-      else if(!in_quotes && (*cmd == ' ' || *cmd == '\t'))
-        {
-          break;
-        }
-      ++cmd;
+      in_quotes = !in_quotes;
     }
+    else if(!in_quotes && (*cmd == ' ' || *cmd == '\t'))
+    {
+      break;
+    }
+    ++cmd;
+  }
   while(*cmd == ' ' || *cmd == '\t')
-    {
-      ++cmd;
-    }
+  {
+    ++cmd;
+  }
   return cmd;
 }
 
-void
-WinMainCRTStartup(void)
+void WinMainCRTStartup(void)
 {
   HINSTANCE hinst = GetModuleHandleA(NULL);
   LPSTR cmd = GetCommandLineA();
@@ -142,9 +138,9 @@ WinMainCRTStartup(void)
   si.cb = sizeof(si);
   GetStartupInfoA(&si);
   if((si.dwFlags & STARTF_USESHOWWINDOW) != 0u)
-    {
-      show_cmd = (int)si.wShowWindow;
-    }
+  {
+    show_cmd = (int)si.wShowWindow;
+  }
 
   exit_code = WinMain(hinst, NULL, args, show_cmd);
   ExitProcess((UINT)exit_code);
