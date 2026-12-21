@@ -203,6 +203,37 @@ __asm__ (".globl ___chkstk_ms\n"
          "  popl  %eax\n"
          "  popl  %ecx\n"
          "  ret\n");
+
+/*
+ * Clang/MinGW i386 stack-probing and allocation helper (__alloca / ___chkstk).
+ * Input: EAX = byte count to allocate.
+ * Output: ESP decremented by EAX with every 4 KB page probed.
+ * Preserves ECX and all callee-saved registers (clobbers EAX and EFLAGS).
+ * Unlike ___chkstk_ms, this helper adjusts ESP before returning.
+ */
+__asm__ (".globl __alloca\n"
+         ".globl ___chkstk\n"
+         "__alloca:\n"
+         "___chkstk:\n"
+         "  pushl %ecx\n"
+         "  leal  8(%esp), %ecx\n"
+         "  cmpl  $0x1000, %eax\n"
+         "  jb    2f\n"
+         "1:\n"
+         "  subl  $0x1000, %ecx\n"
+         "  orl   $0x0, (%ecx)\n"
+         "  subl  $0x1000, %eax\n"
+         "  cmpl  $0x1000, %eax\n"
+         "  ja    1b\n"
+         "2:\n"
+         "  subl  %eax, %ecx\n"
+         "  orl   $0x0, (%ecx)\n"
+         "  movl  %esp, %eax\n"
+         "  movl  %ecx, %esp\n"
+         "  movl  (%eax), %ecx\n"
+         "  movl  4(%eax), %eax\n"
+         "  pushl %eax\n"
+         "  ret\n");
 /* clang-format on */
 
 static void

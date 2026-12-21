@@ -11,8 +11,10 @@
  *
  * Supports both console (`main`) and GUI (`WinMain`) applications without
  * imposing a single entry point on developers:
- * - Console targets link with `-Wl,-e,_mainCRTStartup`
- * - GUI targets link with `-Wl,-e,_WinMainCRTStartup`
+ * - Console targets compile without CUI_NT31_GUI_ENTRY and link with
+ *   `-Wl,-e,_mainCRTStartup`
+ * - GUI targets compile with CUI_NT31_GUI_ENTRY=1 and link with
+ *   `-Wl,-e,_WinMainCRTStartup`
  * - Custom entry points may specify `-Wl,-e,_my_entry` directly.
  */
 
@@ -23,9 +25,9 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#if !defined(CUI_NT31_GUI_ENTRY)
+
 extern int main (int argc, char **argv);
-extern int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance,
-                           LPSTR lpCmdLine, int nCmdShow);
 
 /* Static buffers avoid heap allocation inside crt0 startup. */
 #define NT31_MAX_ARGS 64
@@ -86,6 +88,20 @@ nt31_parse_cmdline (const char *cmd, char **argv_out, int max_args)
   return argc;
 }
 
+void
+mainCRTStartup (void)
+{
+  const char *cmd = GetCommandLineA ();
+  int argc = nt31_parse_cmdline (cmd, s_argv, NT31_MAX_ARGS);
+  int exit_code = main (argc, s_argv);
+  ExitProcess ((UINT)exit_code);
+}
+
+#else /* CUI_NT31_GUI_ENTRY */
+
+extern int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance,
+                           LPSTR lpCmdLine, int nCmdShow);
+
 static char *
 nt31_skip_program_name (char *cmd)
 {
@@ -114,15 +130,6 @@ nt31_skip_program_name (char *cmd)
 }
 
 void
-mainCRTStartup (void)
-{
-  const char *cmd = GetCommandLineA ();
-  int argc = nt31_parse_cmdline (cmd, s_argv, NT31_MAX_ARGS);
-  int exit_code = main (argc, s_argv);
-  ExitProcess ((UINT)exit_code);
-}
-
-void
 WinMainCRTStartup (void)
 {
   HINSTANCE hinst = GetModuleHandleA (NULL);
@@ -142,3 +149,5 @@ WinMainCRTStartup (void)
   exit_code = WinMain (hinst, NULL, args, show_cmd);
   ExitProcess ((UINT)exit_code);
 }
+
+#endif /* CUI_NT31_GUI_ENTRY */

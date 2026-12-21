@@ -67,23 +67,34 @@ endif()
 
 if(CUI_TARGET_PLATFORM STREQUAL "NT31")
     add_library(cui_nt31_runtime STATIC
-        runtime/nt31/nt31_crt0.c
         runtime/nt31/nt31_c99_shim.c
+    )
+    add_library(cui_nt31_crt0_console STATIC
+        runtime/nt31/nt31_crt0.c
+    )
+    add_library(cui_nt31_crt0_gui STATIC
+        runtime/nt31/nt31_crt0.c
+    )
+    target_compile_definitions(cui_nt31_crt0_gui PRIVATE
+        CUI_NT31_GUI_ENTRY=1
     )
     # Use 0x0400 for MinGW-w64 header completeness (Ubuntu 24.04 fileapi.h /
     # winreg.h); stock NT 3.1 RTM/SP3 APIs are enforced by audit_nt31_pe.py.
-    target_compile_definitions(cui_nt31_runtime PRIVATE
-        _WIN32_WINNT=0x0400
-        WINVER=0x0400
-    )
-    target_compile_options(cui_nt31_runtime PRIVATE
-        -std=c99
-        -Wall
-        -Wextra
-        -Werror=vla
-        -fno-builtin
-        -fno-stack-protector
-    )
+    foreach(_nt31_lib IN ITEMS
+            cui_nt31_runtime cui_nt31_crt0_console cui_nt31_crt0_gui)
+        target_compile_definitions(${_nt31_lib} PRIVATE
+            _WIN32_WINNT=0x0400
+            WINVER=0x0400
+        )
+        target_compile_options(${_nt31_lib} PRIVATE
+            -std=c99
+            -Wall
+            -Wextra
+            -Werror=vla
+            -fno-builtin
+            -fno-stack-protector
+        )
+    endforeach()
 endif()
 
 # Helper to link any executable cleanly for the active target platform
@@ -91,14 +102,21 @@ function(cui_configure_executable TARGET_NAME SUBSYSTEM)
     target_link_libraries(${TARGET_NAME} PRIVATE cui cui_strict_c99)
 
     if(CUI_TARGET_PLATFORM STREQUAL "NT31")
-        target_link_libraries(${TARGET_NAME} PRIVATE cui_nt31_runtime)
         if(SUBSYSTEM STREQUAL "WINDOWS")
+            target_link_libraries(${TARGET_NAME} PRIVATE
+                cui_nt31_crt0_gui
+                cui_nt31_runtime
+            )
             target_link_options(${TARGET_NAME} PRIVATE
                 -nostdlib
                 -Wl,--subsystem,windows:3.10
                 -Wl,-e,_WinMainCRTStartup
             )
         else()
+            target_link_libraries(${TARGET_NAME} PRIVATE
+                cui_nt31_crt0_console
+                cui_nt31_runtime
+            )
             target_link_options(${TARGET_NAME} PRIVATE
                 -nostdlib
                 -Wl,--subsystem,console:3.10
@@ -195,7 +213,11 @@ endif()
 
 if(CUI_BUILD_NT31_AGENT AND CUI_TARGET_PLATFORM STREQUAL "NT31")
     add_executable(nt31_agent tools/nt31_guest_agent/nt31_agent.c)
-    target_link_libraries(nt31_agent PRIVATE cui_nt31_runtime cui_strict_c99)
+    target_link_libraries(nt31_agent PRIVATE
+        cui_nt31_crt0_console
+        cui_nt31_runtime
+        cui_strict_c99
+    )
     target_compile_definitions(nt31_agent PRIVATE _WIN32_WINNT=0x0400 WINVER=0x0400)
     target_link_options(nt31_agent PRIVATE
         -nostdlib
